@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" fill="none">
+  <defs>
+    <linearGradient id="brand" x1="120" y1="80" x2="1320" y2="820" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#245BFD"/>
+      <stop offset="52%" stop-color="#148BC7"/>
+      <stop offset="100%" stop-color="#00B86B"/>
+    </linearGradient>
+
+    <linearGradient id="fadeBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#245BFD" stop-opacity=".75"/>
+      <stop offset="100%" stop-color="#245BFD" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="fadeGreen" x1="1" y1="1" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00B86B" stop-opacity=".75"/>
+      <stop offset="100%" stop-color="#00B86B" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="ambientBlue" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(155 155) rotate(40) scale(430 300)">
+      <stop stop-color="#245BFD" stop-opacity=".055"/>
+      <stop offset="1" stop-color="#245BFD" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="ambientGreen" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(1285 745) rotate(220) scale(430 300)">
+      <stop stop-color="#00B86B" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#00B86B" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="nodeGlow" x="-400%" y="-400%" width="900%" height="900%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" fill="#F6F8FA"/>
+  <rect width="1440" height="900" fill="url(#ambientBlue)"/>
+  <rect width="1440" height="900" fill="url(#ambientGreen)"/>
+
+  <!-- Hairline architecture -->
+  <path d="M0 118H262C279 118 292 131 292 148V206C292 223 305 236 322 236H466"
+        stroke="#CBD5DF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".70"/>
+  <path d="M0 150H230C246 150 259 163 259 179V253C259 269 272 282 288 282H420"
+        stroke="#CBD5DF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+
+  <path d="M1440 782H1178C1161 782 1148 769 1148 752V694C1148 677 1135 664 1118 664H974"
+        stroke="#CBD5DF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".70"/>
+  <path d="M1440 750H1210C1194 750 1181 737 1181 721V647C1181 631 1168 618 1152 618H1020"
+        stroke="#CBD5DF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+
+  <!-- Main brand pipelines -->
+  <path d="M0 96H305C327 96 345 114 345 136V177C345 199 363 217 385 217H504"
+        stroke="url(#brand)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1440 804H1135C1113 804 1095 786 1095 764V723C1095 701 1077 683 1055 683H936"
+        stroke="url(#brand)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Secondary controlled rails -->
+  <path d="M0 322H156C175 322 190 307 190 288V265"
+        stroke="url(#fadeBlue)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+  <path d="M1440 578H1284C1265 578 1250 593 1250 612V635"
+        stroke="url(#fadeGreen)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+
+  <!-- Junction nodes -->
+  <circle cx="504" cy="217" r="3.5" fill="#00B86B"/>
+  <circle cx="936" cy="683" r="3.5" fill="#245BFD"/>
+
+  <circle cx="504" cy="217" r="10" fill="#00B86B" opacity=".12" filter="url(#nodeGlow)"/>
+  <circle cx="936" cy="683" r="10" fill="#245BFD" opacity=".12" filter="url(#nodeGlow)"/>
+
+  <!-- Micro status indicators -->
+  <g opacity=".75">
+    <circle cx="190" cy="265" r="2.3" fill="#245BFD"/>
+    <circle cx="1250" cy="635" r="2.3" fill="#00B86B"/>
+  </g>
+</svg>

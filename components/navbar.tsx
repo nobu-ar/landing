@@ -1,148 +1,82 @@
 "use client"
 
-import React from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { LanguageSwitcher } from "@/components/language-switcher"
+import Image from "next/image"
+import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
+import { LanguageSwitcher } from "@/components/language-switcher"
+import { NobuLogo } from "@/components/nobu-logo"
 import { useLanguage } from "@/lib/i18n/language-context"
 
-const content = {
-  es: {
-    servicios: "Servicios",
-    nosotros: "Nosotros",
-    contacto: "Contacto",
-    agendar: "Agendar reunión",
-    agendarDemo: "Agendar Demo",
-    iniciarSesion: "Iniciar sesión",
-  },
-  en: {
-    servicios: "Services",
-    nosotros: "About",
-    contacto: "Contact",
-    agendar: "Book a meeting",
-    agendarDemo: "Book a Demo",
-    iniciarSesion: "Sign in",
-  },
-} as const
+const links = [
+  { href: "/#inicio", es: "Home", en: "Home" },
+  { href: "/quienes-somos", es: "Quiénes somos", en: "About us" },
+  { href: "/#contacto", es: "Contacto", en: "Contact" },
+  { href: "/servicios", es: "Servicios", en: "Services" },
+] as const
 
-export function Navbar() {
-  const [isOpen, setIsOpen] = React.useState(false)
-  const [isScrolled, setIsScrolled] = React.useState(false)
+export function Navbar({ agro = false }: { agro?: boolean }) {
   const { language } = useLanguage()
-  const t = content[language]
+  const pathname = usePathname()
+  const [open, setOpen] = useState(false)
+  const [atContact, setAtContact] = useState(false)
+  const trigger = useRef<HTMLButtonElement>(null)
 
-  React.useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 0)
-    }
+  useEffect(() => {
+    const contact = pathname === "/" && document.getElementById("contacto")
+    if (!contact) return
+    const observer = new IntersectionObserver(([entry]) => setAtContact(entry.isIntersecting), {
+      rootMargin: "-18% 0px -35% 0px",
+    })
+    observer.observe(contact)
+    return () => observer.disconnect()
+  }, [pathname])
 
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  const current = pathname === "/" ? (atContact ? "/#contacto" : "/#inicio") : pathname
+  const surface = agro ? "bg-[#1e4d2f] text-white" : "bg-white text-[#183578]"
+  const switcher = <LanguageSwitcher textColor={agro ? "white" : "#183578"} hoverBackgroundColor={agro ? "#ffffff18" : "#edf3ff"} />
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg border-b border-border transition-all duration-300" 
-      style={{ 
-        backgroundColor: isScrolled ? 'rgba(32, 78, 206, 0.7)' : '#204ece'
+      className={`fixed inset-x-0 top-0 z-50 border-b border-current/10 ${surface}`}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      }}
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          setOpen(false)
+          trigger.current?.focus()
+        }
       }}
     >
-      <nav className="container mx-auto px-4 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-[4.5rem] lg:h-20 gap-3">
-          <Link href="/" className="flex items-center gap-2">
-            <img 
-              src="/logo.svg" 
-              alt="Nobu"
-              className="h-10 sm:h-11 lg:h-12 w-auto"
-            />
-          </Link>
-
-          <div className="hidden lg:flex items-center gap-5 xl:gap-6">
-            <Link href="/#servicios" className="text-white hover:text-white/80 transition-colors text-sm">
-              {t.servicios}
-            </Link>
-            <Link href="/#nosotros" className="text-white hover:text-white/80 transition-colors text-sm">
-              {t.nosotros}
-            </Link>
-
-            <LanguageSwitcher />
-
-            <div className="ml-2 xl:ml-4 gap-2 xl:gap-4 flex">
-              <Button 
-              size="lg"
-              className="bg-primary hover:bg-primary/90 text-sm xl:text-base px-4 xl:px-7 py-4 xl:py-5"
-              style={{ color: 'black', lineHeight: '4px' } as React.CSSProperties}
-              asChild
-            >
-              <Link href="/#contacto" style={{ color: 'rgba(0, 0, 0, 1)', lineHeight: '4px' } as React.CSSProperties}>
-                {t.agendar}
+      <nav aria-label={language === "es" ? "Navegación principal" : "Main navigation"} className="site-navigation mx-auto flex h-16 max-w-7xl items-center gap-1.5 px-3 sm:h-[4.5rem] sm:gap-3 sm:px-8 lg:h-20">
+        <Link href="/#inicio" onClick={() => setOpen(false)} className="site-brand me-auto flex min-h-11 min-w-11 items-center justify-center rounded-sm focus-visible:outline-2">
+          {agro ? (
+            <Image src="/svg/nobuAgro.svg" alt="NOBU Agro" width={48} height={48} className="block h-8 w-auto sm:h-9 lg:h-11" />
+          ) : (
+            <NobuLogo className="block h-8 w-auto sm:h-9 lg:h-11" />
+          )}
+        </Link>
+        <div className="nav-language md:hidden">{switcher}</div>
+        <button type="button" ref={trigger} aria-expanded={open} aria-controls="site-links"
+          aria-label={language === "es" ? "Menú principal" : "Main menu"}
+          className="grid size-11 shrink-0 place-items-center rounded-md focus-visible:outline-2 md:hidden"
+          onClick={() => setOpen(!open)}>
+          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </button>
+        <ul id="site-links" className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[75dvh] flex-col overflow-y-auto border-b border-current/10 px-4 py-2 shadow-md md:static md:flex md:max-h-none md:flex-row md:gap-1 md:overflow-visible md:border-0 md:p-0 md:shadow-none ${surface}`}>
+          {links.map((link) => (
+            <li key={link.href}>
+              <Link href={link.href} onClick={() => setOpen(false)}
+                aria-current={current === link.href ? (link.href === "/#contacto" ? "location" : "page") : undefined}
+                className={`block rounded-md px-4 py-3 text-sm font-semibold focus-visible:outline-2 ${agro ? "hover:bg-white/10 aria-[current]:bg-white/15" : "hover:bg-slate-50 aria-[current]:bg-blue-50 aria-[current]:text-blue-800"}`}>
+                {link[language]}
               </Link>
-            </Button>
-            <Button 
-              size="lg" 
-              variant="outline"
-              className="border-border hover:bg-secondary/80 text-sm xl:text-base px-4 xl:px-7 py-4 xl:py-5 bg-transparent"
-              style={{ lineHeight: '4px', backgroundColor: 'rgba(23, 63, 171, 1)', borderColor: 'rgba(23, 63, 171, 1)', color: 'white' } as React.CSSProperties}
-              asChild
-            >
-              <Link href="https://espacios.nobu.com.ar" style={{ color: 'white', lineHeight: '4px' } as React.CSSProperties}>
-                {t.iniciarSesion}
-              </Link>
-            </Button>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-1 lg:hidden">
-            <LanguageSwitcher />
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-2 text-white shrink-0"
-              aria-label="Toggle menu"
-            >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-        </div>
-
-        {isOpen && (
-          <div className="lg:hidden py-4 border-t border-border">
-            <div className="flex flex-col gap-4">
-              <Link href="/servicios" className="text-white hover:text-white/80 transition-colors py-2">
-                {t.servicios}
-              </Link>
-              <Link href="/servicios#nosotros" className="text-white hover:text-white/80 transition-colors py-2">
-                {t.nosotros}
-              </Link>
-              <Link href="/#contacto" className="text-white hover:text-white/80 transition-colors py-2">
-                {t.contacto}
-              </Link>
-              <div className="flex flex-col gap-3 pt-4 border-t border-border">
-                <Button
-                  size="lg"
-                  className="bg-primary hover:bg-primary/90 text-base px-6 py-3 w-full"
-                  style={{ color: 'black' } as React.CSSProperties}
-                  asChild
-                >
-                  <Link href="/#contacto" style={{ color: "black" }}>
-                    {t.agendarDemo}
-                  </Link>
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="w-full border-border hover:bg-secondary/80 text-base px-6 py-3 bg-transparent"
-                  style={{ backgroundColor: 'rgba(23, 63, 171, 1)', borderColor: 'rgba(23, 63, 171, 1)', color: 'white' } as React.CSSProperties}
-                  asChild
-                >
-                  <Link href="https://espacios.nobu.com.ar" style={{ color: "white" }}>
-                    {t.iniciarSesion}
-                  </Link>
-                </Button>
-              </div>
-            </div>
-          </div>
-        )}
+            </li>
+          ))}
+        </ul>
+        <div className="hidden border-s border-current/15 ps-3 md:block">{switcher}</div>
       </nav>
     </header>
   )

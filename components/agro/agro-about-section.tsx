@@ -105,7 +105,7 @@ export function AgroAboutSection() {
     >
       <div className="container mx-auto px-4 lg:px-8">
         <div
-          className={`max-w-2xl mx-auto text-center mb-10 sm:mb-12 lg:mb-14 transition-all duration-1000 ${
+          className={`section-entry max-w-2xl mx-auto text-center mb-10 sm:mb-12 lg:mb-14 transition-all duration-1000 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
@@ -124,7 +124,7 @@ export function AgroAboutSection() {
         </div>
 
         <div
-          className={`relative max-w-6xl mx-auto transition-all duration-1000 delay-100 ${
+          className={`section-entry relative max-w-6xl mx-auto transition-all duration-1000 [--entry-stagger:100ms] ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
@@ -200,15 +200,15 @@ export function AgroAboutSection() {
           {t.features.map((feature, index) => (
             <div
               key={feature.title}
-              className={`rounded-2xl p-5 sm:p-6 transition-all duration-1000 ${
+              className={`section-entry rounded-2xl p-5 sm:p-6 transition-all duration-1000 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
               style={{
                 backgroundColor: agroTheme.cream,
                 border: `1px solid ${agroTheme.olive}35`,
                 boxShadow: "0 12px 30px -18px rgba(30, 77, 47, 0.35)",
-                transitionDelay: `${250 + index * 100}ms`,
-              }}
+                "--entry-stagger": `${250 + index * 100}ms`,
+              } as React.CSSProperties}
             >
               <div
                 className="w-11 h-11 rounded-xl flex items-center justify-center mb-4"

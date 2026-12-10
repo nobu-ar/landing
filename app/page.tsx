@@ -1,19 +1,17 @@
 import { Navbar } from "@/components/navbar"
 import { HeroSection } from "@/components/hero-section"
 import { CompanyIntroSection } from "@/components/company-intro-section"
-import { LogoCarousel } from "@/components/logo-carousel"
-import { ServiceCategoriesSection } from "@/components/service-categories-section"
-import { AboutSection } from "@/components/about-section"
 import { BookingSection } from "@/components/booking-section"
 import { Footer } from "@/components/footer"
 import type { Metadata } from "next"
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site"
+import "./home.css"
 
 const HOME_TITLE =
   "Nobu | Soluciones Digitales, IA y Data para Empresas"
 
 const HOME_DESCRIPTION =
-  "Diseñamos sistemas a medida y plataformas inteligentes que conectan procesos, automatizan operaciones y convierten tus datos en valor real. Menos burocracia, más crecimiento."
+  "Conecta tus procesos, automatiza tareas repetitivas y usa tus datos para tomar decisiones. Descubre qué tecnología necesitas para modernizar tu empresa."
 
 export const metadata: Metadata = {
   title: {
@@ -71,7 +69,7 @@ const webSiteJsonLd = {
 
 export default function Home() {
   return (
-    <main className="relative z-10 min-h-screen bg-background">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -80,26 +78,14 @@ export default function Home() {
       />
 
       <Navbar />
-      <HeroSection />
-
-      <div className="h-1 bg-primary" />
-
-      <LogoCarousel />
-      <div className="h-1 bg-primary"></div>
-      <CompanyIntroSection />
-      <div className="h-1 bg-primary"></div>
-      
-      <ServiceCategoriesSection />
-      <div className="h-1 bg-primary"></div>
-      <AboutSection />
-
-      <div className="h-1 bg-primary" />
-
-      <BookingSection />
-
-      <div className="h-1 bg-primary" />
-
+      <main className="relative z-10 min-h-screen bg-background">
+        <HeroSection />
+        <div aria-hidden="true" className="home-divider" />
+        <CompanyIntroSection />
+        <div aria-hidden="true" className="home-divider" />
+        <BookingSection />
+      </main>
       <Footer />
-    </main>
+    </>
   )
 }

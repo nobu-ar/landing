@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <rect width="600" height="400" fill="#edf8f3"/>
+  <circle cx="303" cy="197" r="150" fill="#dcefe7"/>
+  <ellipse cx="307" cy="332" rx="205" ry="13" fill="#c9e3db"/>
+  <g stroke="#183578" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Two alternatives on a proposal board -->
+    <rect x="123" y="82" width="330" height="225" rx="14" fill="#acc8dd"/>
+    <rect x="114" y="73" width="330" height="225" rx="14" fill="#fff"/>
+    <path d="M128 73h302q14 0 14 14v22H114V87q0-14 14-14z" fill="#205cfa"/>
+    <g fill="#fff" stroke="none"><circle cx="133" cy="91" r="3"/><circle cx="145" cy="91" r="3"/><circle cx="157" cy="91" r="3"/></g>
+    <path d="M139 133h87m-87 12h62" stroke="#8aa4c3"/>
+    <rect x="138" y="163" width="124" height="105" rx="8" fill="#f0f4fa"/>
+    <circle cx="159" cy="184" r="7" fill="#fff" stroke="#9aaec6"/>
+    <path d="M177 185h58M155 245h70" stroke="#9aaec6"/>
+    <path d="m157 228 16-10 17 5 22-18" fill="none" stroke="#91a8c2"/>
+    <rect x="276" y="153" width="143" height="122" rx="9" fill="#d9f8ec" stroke="#288572"/>
+    <circle cx="299" cy="178" r="10" fill="#288572" stroke="none"/>
+    <path d="m294 178 4 4 7-8" fill="none" stroke="white" stroke-width="2.5"/>
+    <path d="M320 179h67" stroke="#448675"/>
+    <path d="M298 239v-13h15v13zm24 0v-24h15v24zm24 0v-36h15v36z" fill="#78d9ba"/>
+    <path d="M296 250h67" stroke="#609e8b"/>
+    <!-- A hand making the selection -->
+    <g transform="rotate(-26 418 260)">
+      <path d="M399 284q-9-8-17-24l-10-16q-4-8 2-12 6-4 12 3l7 8v-47q0-9 7-9 8 0 8 9v31-5q0-8 7-8 7 0 7 8v6-4q0-7 7-7 7 0 7 7v7-3q0-7 6-7 8 0 8 8v31q0 14-10 27z" fill="#f1c7a9"/>
+      <path d="M400 284h41v13h-41z" fill="#fbfdfc"/>
+      <path d="M394 296h53l6 37h-64z" fill="#4681fa"/>
+      <circle cx="438" cy="306" r="2.5" fill="#fff" stroke="none"/>
+    </g>
+    <path d="m396 191 1-9m12 13 8-5m-31 2-6-6" fill="none" stroke="#288572"/>
+  </g>
+</svg>

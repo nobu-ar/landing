@@ -179,7 +179,7 @@ function AgroBannerSection() {
       />
       <div className="absolute inset-0 flex items-center justify-center px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
         <div
-          className={`max-w-4xl text-center transition-all duration-1000 ${
+          className={`section-entry max-w-4xl text-center transition-all duration-1000 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
@@ -246,7 +246,7 @@ function AgroSplitSection({
           }`}
         >
           <div
-            className={`transition-all duration-1000 ${
+            className={`section-entry transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-x-0" : `opacity-0 ${reversed ? "translate-x-8" : "-translate-x-8"}`
             }`}
           >
@@ -286,7 +286,7 @@ function AgroSplitSection({
           </div>
 
           <div
-            className={`transition-all duration-1000 delay-150 ${
+            className={`section-entry transition-all duration-1000 [--entry-stagger:150ms] ${
               isVisible ? "opacity-100 translate-x-0" : `opacity-0 ${reversed ? "-translate-x-8" : "translate-x-8"}`
             }`}
           >
@@ -321,7 +321,7 @@ function AgroCtaSection() {
       <div className="container mx-auto px-4 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           <div
-            className={`transition-all duration-1000 ${
+            className={`section-entry transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
@@ -357,7 +357,7 @@ function AgroCtaSection() {
           </div>
 
           <div
-            className={`transition-all duration-1000 delay-150 ${
+            className={`section-entry transition-all duration-1000 [--entry-stagger:150ms] ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >

@@ -66,7 +66,7 @@ export function ServicePlansSection({ config }: ServicePlansSectionProps) {
     >
       <div className="container mx-auto px-4 lg:px-8">
         <div
-          className={`max-w-3xl mx-auto text-center mb-10 sm:mb-12 lg:mb-14 transition-all duration-1000 ${
+          className={`section-entry max-w-3xl mx-auto text-center mb-10 sm:mb-12 lg:mb-14 transition-all duration-1000 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
@@ -85,7 +85,7 @@ export function ServicePlansSection({ config }: ServicePlansSectionProps) {
         </div>
 
         <div
-          className={`transition-all duration-1000 delay-200 ${
+          className={`section-entry transition-all duration-1000 [--entry-stagger:200ms] ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >

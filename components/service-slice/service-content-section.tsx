@@ -44,7 +44,7 @@ export function ServiceContentSection({ config }: ServiceContentSectionProps) {
     >
       <div className="container mx-auto px-4 lg:px-8">
         <div
-          className={`max-w-3xl mx-auto text-center mb-10 sm:mb-14 lg:mb-16 transition-all duration-1000 ${
+          className={`section-entry max-w-3xl mx-auto text-center mb-10 sm:mb-14 lg:mb-16 transition-all duration-1000 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
@@ -66,10 +66,10 @@ export function ServiceContentSection({ config }: ServiceContentSectionProps) {
           {config.features.map((item, index) => (
             <Card
               key={index}
-              className={`bg-gray-200 border-border hover:bg-secondary/50 hover:border-primary/50 transition-all duration-700 h-full ${
+              className={`section-entry bg-gray-200 border-border hover:bg-secondary/50 hover:border-primary/50 transition-all duration-700 h-full ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
-              style={{ transitionDelay: `${index * 100}ms` }}
+              style={{ "--entry-stagger": `${(index + 1) * 120}ms` } as React.CSSProperties}
             >
               <CardHeader>
                 <item.icon className="w-8 h-8 sm:w-10 sm:h-10 text-primary mb-2" />
@@ -84,7 +84,7 @@ export function ServiceContentSection({ config }: ServiceContentSectionProps) {
 
         {config.extraBlock1 && (
           <div
-            className={`mt-16 lg:mt-24 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center transition-all duration-1000 delay-300 ${
+            className={`section-entry mt-16 lg:mt-24 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center transition-all duration-1000 [--entry-stagger:300ms] ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
@@ -134,7 +134,7 @@ export function ServiceContentSection({ config }: ServiceContentSectionProps) {
 
         {config.extraBlock2 && (
           <div
-            className={`mt-16 lg:mt-20 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center transition-all duration-1000 delay-500 ${
+            className={`section-entry mt-16 lg:mt-20 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center transition-all duration-1000 [--entry-stagger:500ms] ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
@@ -189,7 +189,7 @@ export function ServiceContentSection({ config }: ServiceContentSectionProps) {
 
     {config.extraBlock3 && (
           <div
-            className={`mt-16 lg:mt-24 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center transition-all duration-1000 delay-300 ${
+            className={`section-entry mt-16 lg:mt-24 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center transition-all duration-1000 [--entry-stagger:300ms] ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >

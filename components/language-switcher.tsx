@@ -39,7 +39,7 @@ export function LanguageSwitcher({
         <button
           type="button"
           aria-label="Cambiar idioma / Change language"
-          className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors outline-none"
+          className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-current"
           style={{ color: textColor }}
           onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = hoverBackgroundColor)}
           onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "transparent")}

@@ -1,18 +1,16 @@
 import type { Metadata } from "next"
 import { Navbar } from "@/components/navbar"
-import { ExploreServicesHeroSection } from "@/components/service-slice"
 import { ServicesSection } from "@/components/services-section"
-import { AboutSection } from "@/components/about-section"
 import { Footer } from "@/components/footer"
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site"
 
 const SERVICIOS_URL = `${SITE_URL}/servicios`
 
 const SERVICIOS_TITLE =
-  "Nobu | Soluciones Digitales para tu Empresa"
+  "Servicios tecnológicos para empresas | NOBU"
 
 const SERVICIOS_DESCRIPTION =
-  "Explorá nuestras soluciones integrales: software para financieras, clubes, gimnasios, e-commerce, mutuales, chatbots con IA, agro y más. Escalá tu negocio con tecnología a medida."
+  "Conocé los servicios de NOBU en staff augmentation, desarrollo a medida, transición de sistemas legacy, auditorías técnicas y tecnología para la industria y el agro."
 
 export const metadata: Metadata = {
   title: {
@@ -25,12 +23,11 @@ export const metadata: Metadata = {
     "servicios Nobu",
     "software empresarial",
     "soluciones digitales",
-    "gestión de clubes",
-    "software financieras",
-    "e-commerce",
-    "chatbot IA",
-    "software gimnasios",
-    "mutuales",
+    "staff augmentation",
+    "desarrollo a medida",
+    "sistemas legacy",
+    "auditorías técnicas",
+    "tecnología para la industria y el agro",
     "Argentina",
   ],
 
@@ -71,7 +68,7 @@ const serviciosJsonLd = {
 
 export default function ServiciosPage() {
   return (
-    <main className="relative z-10 min-h-screen bg-background">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -80,13 +77,8 @@ export default function ServiciosPage() {
       />
 
       <Navbar />
-      <ExploreServicesHeroSection />
-      <div className="h-1 bg-primary" />
       <ServicesSection />
-      <div className="h-1 bg-primary" />
-      <AboutSection />
-      <div className="h-1 bg-primary" />
       <Footer />
-    </main>
+    </>
   )
 }

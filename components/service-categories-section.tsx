@@ -84,7 +84,7 @@ export function ServiceCategoriesSection() {
     <section
       id="servicios"
       ref={sectionRef}
-      className={`py-14 sm:py-16 lg:py-20 transition-all duration-1000 ${
+      className={`section-entry py-14 sm:py-16 lg:py-20 transition-all duration-1000 ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
       }`}
       style={heroBackground}
@@ -112,7 +112,7 @@ export function ServiceCategoriesSection() {
         </div>
 
         <div
-          className={`max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 lg:gap-6 transition-all duration-1000 delay-150 ${
+          className={`section-entry max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 lg:gap-6 transition-all duration-1000 [--entry-stagger:150ms] ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >

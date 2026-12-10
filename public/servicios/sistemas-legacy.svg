@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <rect width="600" height="400" fill="#F0F4FD"/>
+  <circle cx="289" cy="194" r="148" fill="#DFE9FC"/>
+  <ellipse cx="301" cy="325" rx="238" ry="15" fill="#CDDDF2"/>
+  <g stroke="#183578" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- An established server and its access panels -->
+    <path d="m74 131 98-18 43 21v152l-98 20-43-23z" fill="#A7BDEC"/>
+    <path d="m74 131 98-18 43 21-99 19z" fill="#E5EDFF"/>
+    <path d="m74 131 42 22v153l-42-23z" fill="#7294CD"/>
+    <path d="m126 166 78-15v31l-78 16zm0 44 78-16v30l-78 16zm0 43 78-16v31l-78 16z" fill="#D7E5FF"/>
+    <path d="m139 178 28-6m-28 50 28-6m-28 50 28-6m-77-97v60" fill="none"/>
+    <path d="m187 167 7-1m-7 44 7-1m-7 44 7-1" stroke="#205CFA" stroke-width="5"/>
+    <!-- The far platform -->
+    <path d="m342 257 125-25 54 24v16l-127 26-52-25z" fill="#91AACD"/>
+    <path d="m342 257 125-25 54 24-127 26z" fill="#E4EEFC"/>
+    <path d="m374 151 101-21 24 12v99l-103 21-22-10z" fill="#205CFA"/>
+    <path d="m374 151 101-21v102l-101 20z" fill="#FFF"/>
+    <path d="m374 151 101-21v17l-101 20z" fill="#94EECF"/>
+    <path d="m386 186 61-12m-61 25 43-8m-43 21 54-11" stroke="#8EA9D5"/>
+    <path d="m418 221 12-2" stroke="#205CFA" stroke-width="4"/>
+    <!-- A bridge in three spans carries work from one system to the next -->
+    <path d="m179 280 204-41 28 13-205 43z" fill="#94EECF"/>
+    <path d="m206 295 205-43v10l-205 43z" fill="#3D9E8C"/>
+    <path d="m179 280 27 15v10l-27-16z" fill="#BFF6E2"/>
+    <path d="m234 291 1 33 12-2v-33m75-16v35l12-2v-36" fill="#8BA9CA"/>
+    <path d="m184 277 1-24m62 14v-27m73 13v-29m61 16v-26m-196 40 196-40" fill="none" stroke="#205CFA"/>
+    <path d="m214 284 197-41m-196 51v-22m68 8v-24m75 7v-24m53 12v-24" fill="none"/>
+    <path d="M219 138c41-42 88-49 138-24m-11-18 15 20-24 5" fill="none" stroke="#205CFA" stroke-width="4"/>
+  </g>
+</svg>

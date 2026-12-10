@@ -96,7 +96,7 @@ export function ServiceBookingSection({ config }: ServiceBookingSectionProps) {
     >
       <div className="container mx-auto px-4 lg:px-8">
         <div
-          className={`max-w-3xl mx-auto text-center mb-10 sm:mb-14 lg:mb-16 transition-all duration-1000 ${
+          className={`section-entry max-w-3xl mx-auto text-center mb-10 sm:mb-14 lg:mb-16 transition-all duration-1000 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
@@ -117,10 +117,9 @@ export function ServiceBookingSection({ config }: ServiceBookingSectionProps) {
         <div className="max-w-5xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-5 sm:gap-8">
             <Card
-              className={`bg-gray-100 border-border hover:border-primary/50 transition-all duration-700 ${
+              className={`section-entry [--entry-stagger:200ms] bg-gray-100 border-border hover:border-primary/50 transition-all duration-700 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
-              style={{ transitionDelay: "200ms" }}
             >
               <CardHeader>
                 <div className="flex items-center gap-2 mb-2">
@@ -168,10 +167,9 @@ export function ServiceBookingSection({ config }: ServiceBookingSectionProps) {
             </Card>
 
             <Card
-              className={`bg-gray-100 border-border hover:border-primary/50 transition-all duration-700 ${
+              className={`section-entry [--entry-stagger:400ms] bg-gray-100 border-border hover:border-primary/50 transition-all duration-700 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
-              style={{ transitionDelay: "400ms" }}
             >
               <CardHeader>
                 <div className="flex items-center gap-2 mb-2">

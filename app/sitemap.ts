@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly" | "monthly"
   }> = [
     { path: "", priority: 1, changeFrequency: "weekly" },
+    { path: "/quienes-somos", priority: 0.8, changeFrequency: "monthly" },
     { path: "/servicios", priority: 0.9, changeFrequency: "weekly" },
     { path: "/agro", priority: 0.9, changeFrequency: "weekly" },
     { path: "/chatbot", priority: 0.8, changeFrequency: "monthly" },

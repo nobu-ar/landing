@@ -2,6 +2,8 @@
 @import 'tw-animate-css';
 
 :root {
+  --landing-title-size: clamp(2rem, 1.55rem + 2.45vw, 3.5rem);
+  --landing-section-title-size: clamp(1.65rem, 1.25rem + 1.7vw, 2.65rem);
   --background: #205cfa;
   --foreground: #94eecf;
   --card: #000000;
@@ -116,7 +118,73 @@
   }
 }
 
-/* Logo carousel marquee: scroll infinito izquierda → derecha, pausa al hover */
+html:has([data-scroll-panel]) {
+  --nav-height: 4rem;
+  --panel-top: calc(var(--nav-height) + 1px);
+  scroll-padding-top: var(--panel-top);
+}
+body:has([data-scroll-panel]) { overflow-x: clip; }
+[data-scroll-panel] { scroll-margin-top: 0; }
+@media (min-width: 40rem) { html:has([data-scroll-panel]) { --nav-height: 4.5rem; } }
+@media (min-width: 64rem) { html:has([data-scroll-panel]) { --nav-height: 5rem; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:has([data-scroll-panel]) { scroll-snap-type: y mandatory; }
+  [data-scroll-panel], main:has([data-scroll-panel]) ~ footer { scroll-snap-align: start; }
+  [data-scroll-panel] { scroll-snap-stop: always; }
+}
+
+@media (max-width: 28rem) {
+  .site-navigation { padding-inline: 8px; column-gap: 4px; }
+  .site-navigation > button, .nav-language button { width: 44px; height: 44px; }
+  .nav-language button { padding-inline: 4px; gap: 4px; }
+  .nav-language button svg:first-child { width: 20px; height: 14px; }
+  .nav-language button svg:last-child { width: 12px; height: 12px; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root {
+    --reveal-ease: cubic-bezier(.35, .08, .25, 1);
+    --reveal-mask: linear-gradient(to right, black 34%, transparent 66%);
+    --reveal-duration: 820ms;
+  }
+  @keyframes content-reveal {
+    from {
+      opacity: 0;
+      mask: var(--reveal-mask) 96% 50% / 400% 100% repeat-y no-clip;
+    }
+    to {
+      opacity: 1;
+      mask: var(--reveal-mask) 4% 50% / 400% 100% repeat-y no-clip;
+    }
+  }
+  .section-entry {
+    --entry-delay: calc(var(--entry-stagger, 0ms) * 1.5);
+    transition-property: all, opacity, translate;
+    transition-delay: var(--entry-stagger, 0ms), var(--entry-delay), var(--entry-delay);
+  }
+  .section-entry.opacity-100 {
+    animation: content-reveal var(--tw-duration, var(--reveal-duration)) var(--reveal-ease) var(--entry-delay) backwards;
+  }
+  [data-scroll-reveal="pending"] {
+    opacity: 0;
+  }
+  [data-scroll-reveal="visible"] {
+    animation: content-reveal var(--reveal-duration) var(--reveal-ease) var(--reveal-delay, 0ms) backwards;
+  }
+  [data-scroll-reveal]:focus-within, .section-entry:focus-within {
+    /* Keep keyboard focus visible even during a delayed reveal. */
+    opacity: 1 !important;
+    mask: none !important;
+    transform: none;
+    translate: none;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-entry { opacity: 1; translate: none; transition: none; }
+}
+
 @keyframes logo-marquee {
   from {
     transform: translateX(0);
@@ -126,14 +194,13 @@
   }
 }
 
-.logo-marquee-track {
-  --play: running;
-  --direction: normal;
-  --duration: 36.57142857142857s;
-  --delay: 0s;
-  --iteration-count: infinite;
-  --min-width: auto;
-  animation: logo-marquee var(--duration) linear var(--delay) var(--iteration-count) var(--direction);
-  animation-play-state: var(--play);
+@layer components {
+  .logo-marquee-track {
+    animation: logo-marquee 36.57s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee-track { animation: none; }
 }
 

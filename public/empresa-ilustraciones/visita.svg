@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <rect width="600" height="400" fill="#eff7fc"/>
+  <circle cx="296" cy="193" r="150" fill="#deebfa"/>
+  <ellipse cx="305" cy="328" rx="209" ry="13" fill="#c9dfe5"/>
+  <g stroke="#183578" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- The premises and the open door -->
+    <path d="M119 148h242v169H119z" fill="#d9e8fa"/>
+    <path d="M133 159h107v87H133z" fill="#addef1"/>
+    <path d="m143 209 38-38m-26 50 23-23m35-29-28 28" fill="none" stroke="#f6fffc" stroke-width="5"/>
+    <path d="M132 249h111v9H132z" fill="#fff"/>
+    <path d="M260 173h76v144h-76z" fill="#7797c3"/>
+    <path d="m264 177 50-14v143l-50 11z" fill="#f3fffc"/>
+    <path d="m273 185 31-8v57l-31 8z" fill="#c3ece8"/>
+    <path d="M303 258v8"/>
+    <path d="M115 108h248l13 45H101z" fill="#94eecf"/>
+    <path d="M149 109h32l-4 44h-38zm67 0h32l1 44h-38zm66 0h32l8 44h-38z" fill="#defbf2" stroke="none"/>
+    <path d="M101 153h275v9q-11 15-23 0-12 15-25 0-12 15-25 0-12 15-25 0-12 15-25 0-12 15-25 0-12 15-25 0-12 15-25 0-12 15-25 0-12 15-25 0-13 15-27 0z" fill="#58ceaf"/>
+    <rect x="149" y="79" width="177" height="30" rx="6" fill="#fff"/>
+    <path d="M179 94h117" stroke="#8ca9cb" stroke-width="4"/>
+    <path d="M109 318h237" fill="none"/>
+    <!-- A visitor listening and taking notes -->
+    <path d="m397 242-13 68h15l21-50 12 50h16l-7-70z" fill="#234a83"/>
+    <path d="m384 309-12 9q-5 6 4 7h24v-16zm48 0 1 16h25q4-6-11-15z" fill="#183578"/>
+    <path d="M410 159q-17 3-22 22l-9 35-24-10-6 12 34 18q10 4 15-8l6-13-8 31q22 10 48-1l-4-61q-2-21-20-25z" fill="#4f86ff"/>
+    <path d="m407 150-1 13q7 10 16 0l-2-18z" fill="#dcb098"/>
+    <path d="M397 122q0-18 20-18 16 1 16 19l-3 14q-4 15-17 16-12-1-15-12l-5-3 4-8z" fill="#f2c9ac"/>
+    <path d="M395 121q-2-22 19-22 19-3 22 13 5 11-5 24l-4-9q-7 1-6-10-14 6-26 4z" fill="#243d6d"/>
+    <g transform="rotate(-17 359 198)">
+      <rect x="344" y="175" width="32" height="47" rx="3" fill="white"/>
+      <rect x="352" y="171" width="15" height="7" rx="2" fill="#94eecf"/>
+      <path d="M350 189h19m-19 7h14m-14 7h17" stroke="#98aecb" stroke-width="2"/>
+    </g>
+    <path d="M431 185q-1 15-13 28l-36-8-4 10 38 13q10 3 17-6l9-13" fill="#4f86ff"/>
+    <path d="m383 206-7-5-10-1q-3 4 4 7-8-2-7 2l13 7 5-1" fill="#f2c9ac"/>
+    <!-- A conversation during the visit -->
+    <path d="M377 57h62a10 10 0 0 1 10 10v18a10 10 0 0 1-10 10h-35l-15 13 2-13h-14a10 10 0 0 1-10-10V67a10 10 0 0 1 10-10z" fill="#fff"/>
+  </g>
+  <g fill="#288572"><circle cx="389" cy="76" r="3"/><circle cx="408" cy="76" r="3"/><circle cx="427" cy="76" r="3"/></g>
+</svg>

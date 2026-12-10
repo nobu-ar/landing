@@ -84,7 +84,7 @@ export function AgroBookingSection() {
     >
       <div className="container mx-auto px-4 lg:px-8">
         <div
-          className={`max-w-3xl mx-auto text-center mb-10 sm:mb-14 lg:mb-16 transition-all duration-1000 ${
+          className={`section-entry max-w-3xl mx-auto text-center mb-10 sm:mb-14 lg:mb-16 transition-all duration-1000 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
@@ -108,13 +108,12 @@ export function AgroBookingSection() {
         <div className="max-w-5xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-5 sm:gap-8">
             <Card
-              className={`border transition-all duration-700 ${
+              className={`section-entry [--entry-stagger:200ms] border transition-all duration-700 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
               style={{
                 backgroundColor: agroTheme.cream,
                 borderColor: `${agroTheme.olive}40`,
-                transitionDelay: "200ms",
               }}
             >
               <CardHeader>
@@ -162,13 +161,12 @@ export function AgroBookingSection() {
             </Card>
 
             <Card
-              className={`border transition-all duration-700 ${
+              className={`section-entry [--entry-stagger:400ms] border transition-all duration-700 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
               style={{
                 backgroundColor: agroTheme.cream,
                 borderColor: `${agroTheme.olive}40`,
-                transitionDelay: "400ms",
               }}
             >
               <CardHeader>

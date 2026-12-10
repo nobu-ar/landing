@@ -9,7 +9,8 @@ const content = {
     location: "Tucumán, Argentina",
     redesSociales: "Redes sociales",
     empresa: "Empresa",
-    sobreNosotros: "Sobre Nosotros",
+    sobreNosotros: "Quiénes somos",
+    portal: "Acceso a clientes",
     contacto: "Contacto",
     contactoTitle: "Contacto",
     rights: "Todos los derechos reservados.",
@@ -21,6 +22,7 @@ const content = {
     redesSociales: "Social media",
     empresa: "Company",
     sobreNosotros: "About Us",
+    portal: "Client portal",
     contacto: "Contact",
     contactoTitle: "Contact",
     rights: "All rights reserved.",
@@ -41,7 +43,7 @@ export function Footer() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2 mb-4">
+            <Link href="/#inicio" className="flex items-center gap-2 mb-4">
               <img 
                 src="/Logo_Color_Version_2.svg" 
                 alt="Nobu"
@@ -93,14 +95,17 @@ export function Footer() {
             <h3 className="font-semibold mb-4" style={{ fontFamily: 'var(--font-display)', color: 'black' }}>{t.empresa}</h3>
             <ul className="space-y-3">
               <li>
-                <Link href="#nosotros" className="transition-colors text-sm" style={{ color: 'black' }}>
+                <Link href="/quienes-somos" className="transition-colors text-sm" style={{ color: 'black' }}>
                   {t.sobreNosotros}
                 </Link>
               </li>
               <li>
-                <Link href="#contacto" className="transition-colors text-sm" style={{ color: 'black' }}>
+                <Link href="/#contacto" className="transition-colors text-sm" style={{ color: 'black' }}>
                   {t.contacto}
                 </Link>
+              </li>
+              <li>
+                <a href="https://espacios.nobu.com.ar" className="text-sm text-black">{t.portal}</a>
               </li>
             </ul>
           </div>
