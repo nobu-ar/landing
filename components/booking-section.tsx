@@ -54,8 +54,9 @@ export function BookingSection({ asPanel = false, includeVisitDetails = false }:
           )}
         </div>
         <div className="contact-card" data-scroll-reveal="">
-          <div className="contact-brand" >
+          <div className="contact-brand">
             <img src="/logo-contacto.webp" width={50} height={51} alt="NOBU" loading="lazy" decoding="async" />
+            <img className="contact-illustration" src="/contacto-conversacion.svg" width={240} height={128} alt="" loading="lazy" decoding="async" />
           </div>
           <address className="contact-channels">
             <a href="mailto:info@nobu.com.ar">

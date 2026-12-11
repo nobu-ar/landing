@@ -56,6 +56,11 @@
   gap: .6rem;
 }
 .contact-brand, .contact-card dl div { flex-wrap: wrap; justify-content: space-between; }
+.contact-illustration {
+  width: clamp(7.5rem, 14vw, 11rem);
+  max-width: calc(100% - 4rem);
+  height: auto;
+}
 .contact-brand span, .contact-channels small, .contact-card dl { color: #435970; font-size: .875rem; }
 .contact-channels {
   display: grid;
@@ -72,7 +77,12 @@
 .contact-card h3 { font-weight: 650; }
 .contact-card dl { margin-block: .5rem 1.5rem; }
 .contact-card dd { font-variant-numeric: tabular-nums; }
-.contact-calendar { max-width: 100%; }
+.contact-calendar {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
 
 .home-contact[data-scroll-panel] {
   display: grid;
