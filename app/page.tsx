@@ -4,13 +4,12 @@ import { CompanyIntroSection } from "@/components/company-intro-section"
 import { BookingSection } from "@/components/booking-section"
 import { Footer } from "@/components/footer"
 import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/site"
-import "./home.css"
 
 const seo = {
   path: "/",
-  title: "Diagnóstico tecnológico para pymes y empresas en crecimiento",
-  titleEn: "Technology assessments for small and growing businesses",
-  description: "Visitamos tu empresa, analizamos cómo trabaja tu equipo y te entregamos un plan de acción. Con el presupuesto en mano, vos decidís qué mejoras implementar.",
+  title: "Modernizá tu empresa con tecnología",
+  titleEn: "Modernize your business with technology",
+  description: "Visitamos tu pyme, analizamos tus procesos y te entregamos un diagnóstico tecnológico con un plan de acción. Vos decidís qué mejoras implementar.",
   keywords: ["diagnóstico tecnológico", "tecnología para pymes", "análisis de procesos"],
 }
 
@@ -42,7 +41,7 @@ export default function Home() {
         <div aria-hidden="true" className="home-divider" />
         <CompanyIntroSection />
         <div aria-hidden="true" className="home-divider" />
-        <BookingSection />
+        <BookingSection includeVisitDetails />
       </main>
       <Footer />
     </>

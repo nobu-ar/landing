@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import '../components/booking-section.css';
+@import './home.css';
 
 :root {
   --landing-title-size: clamp(2rem, 1.55rem + 2.45vw, 3.5rem);

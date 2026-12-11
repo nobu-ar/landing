@@ -1,27 +1,39 @@
 "use client"
 
+import Link from "next/link"
 import { CalendarDays, Mail, MessageCircle, ArrowUpRight, Instagram } from "lucide-react"
 import { useScrollReveal } from "@/hooks/use-scroll-reveal"
 import { useLanguage } from "@/lib/i18n/language-context"
-import "./booking-section.css"
 
 const calendarUrl = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2zSqgVFcuVzptWhs23heY0yUMqGW6kaNdeq4kkdwBveXI5npTpSoHFoMm655n9AESoHodN4UGZ"
 const content = {
   es: {
     title: "Contanos qué necesitás",
+    homeIntro: [
+      "Modernizá tu empresa a tu ritmo, contanos que proceso te está tomando mucho tiempo o que idea tenés para implementar, nosotros te ayudamos a hacer esa idea realidad.",
+      "Escribinos por correo o por WhatsApp, o también podes agendar un horario en el calendario para conversar.",
+      "Estamos para alcanzar tu meta de mejorar, veamos por donde empezar.",
+    ],
+    services: "Conoce nuestros servicios",
     intro: "¿Qué te gustaría mejorar de tu empresa? Escribinos o elegi un horario para conversar.",
     email: "Correo electrónico", hours: "Horarios de atención", weekdays: "Lunes a viernes", saturday: "Sábados",
     calendar: "Agendá una reunión",
   },
   en: {
     title: "Tell us what you need",
+    homeIntro: [
+      "Modernize your business at your own pace. Tell us which process is taking up too much of your time or what idea you'd like to put into practice. We'll help you make that idea a reality.",
+      "Email us, send us a message on WhatsApp or book a time on our calendar to talk.",
+      "We’re here to help you reach your goal. Let’s see where to start.",
+    ],
+    services: "Explore our services",
     intro: "What would you like to improve in your business? Send us a message or choose a time to talk.",
     email: "Email", hours: "Business hours", weekdays: "Monday to Friday", saturday: "Saturdays",
     calendar: "Book a meeting",
   },
 } as const
 
-export function BookingSection({ asPanel = false }: { asPanel?: boolean }) {
+export function BookingSection({ asPanel = false, includeVisitDetails = false }: { asPanel?: boolean; includeVisitDetails?: boolean }) {
   const sectionRef = useScrollReveal()
   const { language } = useLanguage()
   const t = content[language]
@@ -32,11 +44,18 @@ export function BookingSection({ asPanel = false }: { asPanel?: boolean }) {
       <div className="home-section-inner contact-layout">
         <div>
           <h2 id="contact-title" className="home-section-title">{t.title}</h2>
-          <p className="contact-intro">{t.intro}</p>
+          {(includeVisitDetails ? t.homeIntro : [t.intro]).map(paragraph => (
+            <p key={paragraph} className="contact-intro">{paragraph}</p>
+          ))}
+          {includeVisitDetails && (
+            <Link href="/servicios" className="mt-4 inline-flex min-h-11 items-center font-semibold text-[#204ece] underline underline-offset-4">
+              {t.services}
+            </Link>
+          )}
         </div>
         <div className="contact-card" data-scroll-reveal="">
           <div className="contact-brand" >
-            <img src="/logo.png" width={50} height={50} alt="NOBU" />
+            <img src="/logo-contacto.webp" width={50} height={51} alt="NOBU" loading="lazy" decoding="async" />
           </div>
           <address className="contact-channels">
             <a href="mailto:info@nobu.com.ar">
