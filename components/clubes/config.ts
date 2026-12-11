@@ -111,11 +111,11 @@ export const clubesConfig: Record<Language, ServiceSliceConfig> = {
         },
       ],
       extraBlock1: {
-        title: "Backoffice and marketplace",
+        title: "Back office and marketplace",
         description:
           "Manage your club from a single place. Member sign-ups, activities, payments, and reports. A services marketplace where members can buy products and services.",
         image: "/clubbackoffice.png",
-        imageAlt: "Backoffice and marketplace - Nobu",
+        imageAlt: "Back office and marketplace - Nobu",
       },
       extraBlock2: {
         title: "Mobile app for members",
@@ -127,7 +127,7 @@ export const clubesConfig: Record<Language, ServiceSliceConfig> = {
       extraBlock3: {
         title: "Marketplace built into the app",
         description:
-          "An integrated marketplace so members can buy products and services. Integrated with the payments platform so members can pay their dues and services directly from the app.",
+          "Members can buy products and services in the marketplace and pay their dues directly in the app.",
         image: "/clubMarket.png",
         imageAlt: "Integrated marketplace - Nobu",
       },

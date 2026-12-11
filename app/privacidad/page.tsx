@@ -1,25 +1,15 @@
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { PoliticaPrivacidadSection } from "@/components/politica-privacidad";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Política de Privacidad",
-  description:
-    "Política de Privacidad de Nobu Fintech S.A.S. Conozca cómo tratamos sus datos personales conforme a la Ley 25.326 de Protección de Datos Personales de Argentina.",
-  robots: {
-    index: true,
-    follow: true,
-  },
-  openGraph: {
-    title: "Política de Privacidad | Nobu",
-    description: "Política de Privacidad de Nobu Fintech S.A.S. Conozca cómo tratamos sus datos personales.",
-    url: "https://nobu.com.ar/privacidad",
-  },
-  alternates: {
-    canonical: "https://nobu.com.ar/privacidad",
-  },
-};
+export const metadata = pageMetadata({
+  path: "/privacidad",
+  title: "Política de privacidad y tratamiento de datos personales",
+  titleEn: "Privacy policy and personal data processing",
+  description: "Consultá qué datos personales trata NOBU Fintech S.A.S., para qué los utiliza, cómo gestiona las cookies y cómo podés ejercer tus derechos.",
+  keywords: ["política de privacidad", "datos personales", "cookies"],
+});
 
 export default function PrivacidadPage() {
   return (

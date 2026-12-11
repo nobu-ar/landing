@@ -6,21 +6,16 @@ import {
   MarketPlansSection,
   MarketBookingSection,
 } from "@/components/market";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "E-commerce / Market",
-  description: "Tienda online completa con catálogo, carrito, pagos integrados y panel de administración profesional. App móvil para clientes incluida.",
-  keywords: ["e-commerce", "tienda online", "marketplace", "ventas online", "pagos integrados", "app tienda"],
-  openGraph: {
-    title: "E-commerce / Market | Nobu",
-    description: "Tienda online completa con catálogo, carrito, pagos integrados y panel de administración profesional.",
-    url: "https://nobu.com.ar/market",
-  },
-  alternates: {
-    canonical: "https://nobu.com.ar/market",
-  },
-};
+export const metadata = pageMetadata({
+  path: "/market",
+  title: "Tienda online con gestión de pedidos y pagos",
+  titleEn: "Online store with order and payment management",
+  description: "Vendé con catálogo, carrito y pagos integrados. Desde el panel de tu tienda podés gestionar pedidos, seguir envíos y notificar a tus clientes.",
+  keywords: ["tienda online", "gestión de pedidos", "pagos integrados"],
+  image: { url: "/ecommerceBg.png", width: 1920, height: 1080, alt: "Portada de la tienda online de NOBU" },
+});
 
 export default function MarketPage() {
   return (

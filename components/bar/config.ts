@@ -73,7 +73,7 @@ export const barConfig: Record<Language, ServiceSliceConfig> = {
     hero: {
       title: "Bar Management",
       description:
-        "POS system, inventory control, digital orders, integrated payments, sales analytics, and a mobile app for customers to optimize your venue.",
+        "Run your bar or restaurant with a point-of-sale system, inventory tracking, digital orders, integrated payments, sales analytics and a mobile app for customers.",
       image: "/barsections.png",
       imageAlt: "Bar Management system screens - POS, orders, and analytics",
       backgroundImage: "/barBg.png",

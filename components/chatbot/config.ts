@@ -62,7 +62,7 @@ export const chatbotConfig: Record<Language, ServiceSliceConfig> = {
     hero: {
       title: "AI Chatbot",
       description:
-        "An intelligent AI virtual assistant for 24/7 customer service, automated responses, and multi-channel integration.",
+        "An AI assistant for 24/7 customer service, automated responses, and multi-channel integration.",
       backgroundImage: "/chatbotBg.png",
     },
     content: {
@@ -99,7 +99,7 @@ export const chatbotConfig: Record<Language, ServiceSliceConfig> = {
       },
       extraBlock2: {
         title: "Support assistant for your users",
-        description: "A support chatbot for your users so they can resolve their questions directly from the chat.",
+        description: "Users can ask questions and get answers directly in the chat.",
         image: "/chatBackoffice.png",
         imageAlt: "Support chatbot for your users - Nobu",
       },

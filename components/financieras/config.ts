@@ -70,7 +70,7 @@ export const financierasConfig: Record<Language, ServiceSliceConfig> = {
     hero: {
       title: "Financial Services",
       description:
-        "Loan management, credit simulators, investments, portfolios, and collections with automated risk analysis.",
+        "Loan management, loan calculators, investments, portfolios, and collections with automated risk analysis.",
       image: "/financieraService.png",
       imageAlt: "System for financial companies - Nobu",
       backgroundImage: "/financieraBg.png",
@@ -102,10 +102,10 @@ export const financierasConfig: Record<Language, ServiceSliceConfig> = {
         },
       ],
       extraBlock1: {
-        title: "Credit simulator",
-        description: "Simulate the credit you need and get the approved amount before applying.",
+        title: "Loan calculator",
+        description: "Calculate the loan you need and see how much you qualify for before applying.",
         image: "/financieraCredito.png",
-        imageAlt: "Credit simulator - Financial Services",
+        imageAlt: "Loan calculator - Financial Services",
       },
       extraBlock2: {
         title: "Reminders and payments",

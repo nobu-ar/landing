@@ -66,14 +66,14 @@ const content = {
   en: {
     banner: {
       eyebrow: "Nobu Agro",
-      title: "Your intelligent partner that predicts, monitors, and optimizes your crops",
+      title: "Your partner in forecasting yields, monitoring crops and improving production",
       description:
         "We support every stage of the season so you can make more precise, sustainable decisions based on real data from your fields.",
     },
     splits: [
       {
         eyebrow: "Field experience",
-        title: "Technology built for those who produce",
+        title: "Technology built for farmers",
         description:
           "We know agriculture because we work side by side with producers and companies in the sector. We design systems that adapt to your real operation, with the security and support you need to grow.",
         bullets: [
@@ -89,7 +89,7 @@ const content = {
         description:
           "Whatever you can imagine, we can build it. We automate processes, analyze large volumes of data, and help you anticipate scenarios to optimize resources each season.",
         bullets: [
-          { icon: BarChart3, text: "Massive data analysis to understand performance, costs, and opportunities." },
+          { icon: BarChart3, text: "Analyze large datasets to understand yields, track costs and spot opportunities." },
           { icon: Leaf, text: "Smart crop monitoring across every stage of production." },
           { icon: ShieldCheck, text: "More precise, sustainable decisions backed by reliable information." },
         ],
@@ -97,7 +97,7 @@ const content = {
       },
       {
         eyebrow: "Drone analysis",
-        title: "Aerial vision for more precise decisions",
+        title: "Make better decisions with an aerial view of your fields",
         description:
           "Full field coverage with drones and data processing to detect problems before they impact yield.",
         bullets: [
@@ -110,7 +110,7 @@ const content = {
     ],
     cta: {
       eyebrow: "Join smart agriculture",
-      title: "Produce with technology, trust, and results",
+      title: "Farm with confidence using technology that delivers results",
       description:
         "At Nobu we build tailored platforms for producers, storage facilities, and agribusinesses. We automate processes, centralize management, and turn field information into a competitive advantage.",
       cta: "Book a meeting",
@@ -165,7 +165,7 @@ function AgroBannerSection() {
     <section ref={sectionRef} className="relative w-full overflow-hidden">
       <Image
         src="/agroImage2.jpg"
-        alt="Campos agrícolas vistos desde el aire"
+        alt={language === "es" ? "Campos agrícolas vistos desde el aire" : "Farmland seen from above"}
         width={4048}
         height={2268}
         className="w-full h-auto block"

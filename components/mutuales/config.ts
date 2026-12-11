@@ -71,6 +71,9 @@ export const mutualesConfig: Record<Language, ServiceSliceConfig> = {
       backgroundImage: "/mutualBg.png",
       imageAlt: "System for mutual associations - Nobu",
       image: "/mutualService.png",
+      allowsUsersAccess: true,
+      usersAccessText: "Open the member portal",
+      usersAccessLink: "https://app.mutual.nobu.com.ar",
     },
     content: {
       sectionSubtitle: "Features",

@@ -1,66 +1,27 @@
-import type { Metadata } from "next"
 import { AgroNavbar, AgroHeroSection, AgroContentSections, AgroAboutSection, AgroBookingSection, agroTheme } from "@/components/agro"
 import { Footer } from "@/components/footer"
-import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site"
+import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/site"
 
-const AGRO_URL = `${SITE_URL}/agro`
-
-const AGRO_TITLE =
-  "Nobu Agro | Soluciones Digitales para el Campo"
-
-const AGRO_DESCRIPTION =
-  "Tecnología inteligente para el agro argentino: predicción de cultivos, monitoreo en tiempo real, automatización y gestión con datos precisos para una producción más eficiente y sostenible."
-
-export const metadata: Metadata = {
-  title: {
-    absolute: AGRO_TITLE,
-  },
-
-  description: AGRO_DESCRIPTION,
-
-  keywords: [
-    "Nobu Agro",
-    "software agro",
-    "tecnología agrícola",
-    "agricultura de precisión",
-    "monitoreo de cultivos",
-    "gestión agrícola",
-    "automatización agro",
-    "datos agrícolas",
-    "Argentina",
-    "agtech",
-  ],
-
-  openGraph: {
-    title: AGRO_TITLE,
-    description: AGRO_DESCRIPTION,
-    url: AGRO_URL,
-    siteName: SITE_NAME,
-    locale: "es_AR",
-    type: "website",
-    images: [DEFAULT_OG_IMAGE],
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    title: AGRO_TITLE,
-    description: AGRO_DESCRIPTION,
-    images: [DEFAULT_OG_IMAGE.url],
-  },
-
-  alternates: {
-    canonical: AGRO_URL,
-  },
+const seo = {
+  path: "/agro",
+  title: "Agricultura de precisión y monitoreo de cultivos",
+  titleEn: "Precision agriculture and crop monitoring",
+  description: "Con NOBU Agro podés seguir tus cultivos durante la campaña, detectar problemas con drones y analizar datos de cada lote para decidir dónde intervenir.",
+  keywords: ["agricultura de precisión", "monitoreo de cultivos", "drones agrícolas"],
+  image: { url: "/agroImage.jpg", width: 5000, height: 2727, alt: "Campo agrícola al atardecer" },
 }
+
+export const metadata = pageMetadata(seo)
 
 const agroJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: AGRO_TITLE,
-  description: AGRO_DESCRIPTION,
-  url: AGRO_URL,
+  name: seo.title,
+  description: seo.description,
+  url: new URL(seo.path, SITE_URL).href,
   isPartOf: {
     "@type": "WebSite",
+    "@id": `${SITE_URL}/#sitio-web`,
     name: SITE_NAME,
     url: SITE_URL,
   },

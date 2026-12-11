@@ -6,21 +6,16 @@ import {
   RedesPlansSection,
   RedesBookingSection,
 } from "@/components/redes";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Análisis de Redes Sociales",
-  description: "Plataforma de análisis de datos de redes sociales. Carga perfiles de Twitter e Instagram y obtén reportes con métricas detalladas. Ideal para políticos y empresas.",
-  keywords: ["análisis redes sociales", "big data", "métricas Instagram", "Twitter analytics", "reportes sociales", "engagement"],
-  openGraph: {
-    title: "Análisis de Redes Sociales | Nobu",
-    description: "Plataforma de análisis de datos de redes sociales. Reportes con métricas detalladas para Instagram, Twitter, Facebook y YouTube.",
-    url: "https://nobu.com.ar/redes",
-  },
-  alternates: {
-    canonical: "https://nobu.com.ar/redes",
-  },
-};
+export const metadata = pageMetadata({
+  path: "/redes",
+  title: "Análisis de redes sociales y reportes de actividad",
+  titleEn: "Social media analytics and activity reports",
+  description: "Compará el alcance, las interacciones y el crecimiento de tus perfiles en redes sociales. Recibí informes diarios, semanales o mensuales sobre su actividad.",
+  keywords: ["análisis de redes sociales", "métricas de interacción", "reportes de redes"],
+  image: { url: "/bigdataBg.png", width: 1920, height: 1080, alt: "Portada de la plataforma de NOBU para análisis de redes" },
+});
 
 export default function RedesPage() {
   return (

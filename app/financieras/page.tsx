@@ -6,21 +6,16 @@ import {
   FinancierasPlansSection,
   FinancierasBookingSection,
 } from "@/components/financieras";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Software para Financieras",
-  description: "Gestión de préstamos, simuladores de créditos, inversiones, carteras y cobranzas con análisis de riesgo automatizado. Compliance y cumplimiento regulatorio.",
-  keywords: ["software financieras", "gestión préstamos", "simulador créditos", "análisis riesgo", "cobranzas", "compliance"],
-  openGraph: {
-    title: "Software para Financieras | Nobu",
-    description: "Gestión de préstamos, simuladores de créditos, inversiones y cobranzas con análisis de riesgo automatizado.",
-    url: "https://nobu.com.ar/financieras",
-  },
-  alternates: {
-    canonical: "https://nobu.com.ar/financieras",
-  },
-};
+export const metadata = pageMetadata({
+  path: "/financieras",
+  title: "Software para financieras y gestión de préstamos",
+  titleEn: "Loan management software for financial institutions",
+  description: "Simulá créditos, evaluá el riesgo y seguí las cuotas de cada préstamo. Consultá reportes de cartera y morosidad para organizar las cobranzas de tu financiera.",
+  keywords: ["software para financieras", "simulador de créditos", "gestión de cobranzas"],
+  image: { url: "/financieraBg.png", width: 1920, height: 1080, alt: "Portada del software de NOBU para financieras" },
+});
 
 export default function FinancierasPage() {
   return (

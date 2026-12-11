@@ -21,17 +21,34 @@ function detectBrowserLanguage(): Language {
       ? navigator.languages
       : [navigator.language]
 
-  const hasSpanish = candidates.some((lang) => lang.toLowerCase().startsWith("es"))
-  if (hasSpanish) return "es"
-
-  const hasEnglish = candidates.some((lang) => lang.toLowerCase().startsWith("en"))
-  if (hasEnglish) return "en"
+  for (const candidate of candidates) {
+    const base = candidate.toLowerCase().split("-")[0]
+    if (base === "es" || base === "en") return base
+  }
 
   return "es"
 }
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = React.useState<Language>("es")
+
+  React.useEffect(() => {
+    document.documentElement.lang = language
+    const selector = language === "en" ? 'meta[name="nobu-title-en"]' : 'meta[property="og:title"]'
+    const syncTitle = () => {
+      const title = document.head.querySelector<HTMLMetaElement>(selector)?.content
+      if (title && document.title !== title) document.title = title
+    }
+    syncTitle()
+    if (language === "en") {
+      // Next replaces the page metadata during hydration and client-side navigation.
+      const observer = new MutationObserver(syncTitle)
+      observer.observe(document.head, {
+        subtree: true, childList: true, characterData: true, attributeFilter: ["content"],
+      })
+      return () => observer.disconnect()
+    }
+  }, [language])
 
   React.useEffect(() => {
     let storedLanguage: string | null = null

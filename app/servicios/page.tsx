@@ -1,66 +1,27 @@
-import type { Metadata } from "next"
 import { Navbar } from "@/components/navbar"
 import { ServicesSection } from "@/components/services-section"
 import { Footer } from "@/components/footer"
-import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site"
+import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/site"
 
-const SERVICIOS_URL = `${SITE_URL}/servicios`
-
-const SERVICIOS_TITLE =
-  "Servicios tecnológicos para empresas | NOBU"
-
-const SERVICIOS_DESCRIPTION =
-  "Conocé los servicios de NOBU en staff augmentation, desarrollo a medida, transición de sistemas legacy, auditorías técnicas y tecnología para la industria y el agro."
-
-export const metadata: Metadata = {
-  title: {
-    absolute: SERVICIOS_TITLE,
-  },
-
-  description: SERVICIOS_DESCRIPTION,
-
-  keywords: [
-    "servicios Nobu",
-    "software empresarial",
-    "soluciones digitales",
-    "staff augmentation",
-    "desarrollo a medida",
-    "sistemas legacy",
-    "auditorías técnicas",
-    "tecnología para la industria y el agro",
-    "Argentina",
-  ],
-
-  openGraph: {
-    title: SERVICIOS_TITLE,
-    description: SERVICIOS_DESCRIPTION,
-    url: SERVICIOS_URL,
-    siteName: SITE_NAME,
-    locale: "es_AR",
-    type: "website",
-    images: [DEFAULT_OG_IMAGE],
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    title: SERVICIOS_TITLE,
-    description: SERVICIOS_DESCRIPTION,
-    images: [DEFAULT_OG_IMAGE.url],
-  },
-
-  alternates: {
-    canonical: SERVICIOS_URL,
-  },
+const seo = {
+  path: "/servicios",
+  title: "Servicios tecnológicos y desarrollo de software a medida",
+  titleEn: "Technology services and custom software development",
+  description: "Sumá especialistas a tu equipo, desarrollá software a medida o modernizá sistemas legacy. Conocé nuestras auditorías técnicas y soluciones para la industria y el agro.",
+  keywords: ["staff augmentation", "desarrollo a medida", "sistemas legacy", "auditorías técnicas", "tecnología para la industria y el agro"],
 }
+
+export const metadata = pageMetadata(seo)
 
 const serviciosJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: SERVICIOS_TITLE,
-  description: SERVICIOS_DESCRIPTION,
-  url: SERVICIOS_URL,
+  name: seo.title,
+  description: seo.description,
+  url: new URL(seo.path, SITE_URL).href,
   isPartOf: {
     "@type": "WebSite",
+    "@id": `${SITE_URL}/#sitio-web`,
     name: SITE_NAME,
     url: SITE_URL,
   },

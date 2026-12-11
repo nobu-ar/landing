@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
+import { useLanguage } from "@/lib/i18n/language-context";
 
 interface ImageLightboxProps {
   src: string;
@@ -12,6 +13,7 @@ interface ImageLightboxProps {
 }
 
 export function ImageLightbox({ src, alt, isOpen, onClose }: ImageLightboxProps) {
+  const { language } = useLanguage();
   React.useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -42,7 +44,7 @@ export function ImageLightbox({ src, alt, isOpen, onClose }: ImageLightboxProps)
       <button
         onClick={onClose}
         className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors backdrop-blur-sm"
-        aria-label="Cerrar"
+        aria-label={language === "es" ? "Cerrar" : "Close"}
       >
         <X className="w-6 h-6 text-white" />
       </button>

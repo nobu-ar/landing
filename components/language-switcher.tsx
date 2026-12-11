@@ -34,11 +34,11 @@ export function LanguageSwitcher({
   const current = LANGUAGES.find((option) => option.code === language) ?? LANGUAGES[0]
 
   return (
-    <DropdownMenu>
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          aria-label="Cambiar idioma / Change language"
+          aria-label={language === "es" ? "Cambiar idioma" : "Change language"}
           className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-current"
           style={{ color: textColor }}
           onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = hoverBackgroundColor)}
@@ -56,6 +56,7 @@ export function LanguageSwitcher({
         {LANGUAGES.map((option) => (
           <DropdownMenuItem
             key={option.code}
+            lang={option.code}
             onSelect={() => setLanguage(option.code)}
             className="gap-2 cursor-pointer"
             data-active={option.code === language}

@@ -105,7 +105,7 @@ export const gimnasiosConfig: Record<Language, ServiceSliceConfig> = {
       },
       extraBlock2: {
         title: "Interactive machines",
-        description: "Your members can scan a QR code on each machine to get a usage tutorial.",
+        description: "Members can scan the QR code on each machine to learn how to use it.",
         image: "/gymCel.png",
         imageAlt: "Interactive machines - Nobu",
       },

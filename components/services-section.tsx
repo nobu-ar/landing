@@ -1,7 +1,9 @@
 "use client"
 
 import Image from "next/image"
-import { ArrowRight } from "lucide-react"
+import { useRef } from "react"
+import { ArrowDown } from "lucide-react"
+import { BookingSection } from "@/components/booking-section"
 // import Link from "next/link"
 // import { ArrowUpRight } from "lucide-react"
 import { useScrollReveal } from "@/hooks/use-scroll-reveal"
@@ -10,21 +12,6 @@ import { useLanguage } from "@/lib/i18n/language-context"
 import styles from "./services-section.module.css"
 
 const services = [
-  {
-    id: "staff-augmentation",
-    es: {
-      title: "Staff augmentation",
-      lead: "Sumá especialistas a tu equipo para avanzar con un proyecto.",
-      detail: "Identificamos con vos qué perfiles necesitás. Se integran a tus herramientas, tus reuniones y tu forma de trabajar. Tu equipo sigue definiendo las prioridades.",
-      alt: "Dos especialistas colaboran en un mismo tablero de trabajo.",
-    },
-    en: {
-      title: "Staff augmentation",
-      lead: "Bring specialists into your team to move a project forward.",
-      detail: "Together we identify the skills you need. Specialists join your tools, meetings and ways of working. Your team continues to set priorities.",
-      alt: "Two specialists collaborate on a shared project board.",
-    },
-  },
   {
     id: "desarrollo-a-medida",
     es: {
@@ -41,45 +28,60 @@ const services = [
     },
   },
   {
-    id: "sistemas-legacy",
-    es: {
-      title: "Soporte y transición de sistemas legacy",
-      lead: "Seguí operando mientras modernizás el software del que depende tu empresa.",
-      detail: "Relevamos las dependencias de tus sistemas actuales, atendemos su mantenimiento y planificamos la migración por etapas. Así podés probar cada cambio antes de pasar al siguiente.",
-      alt: "Un puente conecta un servidor existente con una plataforma nueva.",
-    },
-    en: {
-      title: "Legacy system support and migration",
-      lead: "Keep your business running as you modernize the software it relies on.",
-      detail: "We map your systems’ dependencies, support ongoing maintenance and plan the migration in stages. You can test each change before moving on to the next.",
-      alt: "A bridge connects an existing server to a new platform.",
-    },
-  },
-  {
     id: "auditorias-tecnicas",
     es: {
-      title: "Auditorías técnicas",
+      title: "Auditoría técnica",
       lead: "Conocé el estado de tu software antes de decidir dónde invertir.",
       detail: "Revisamos el código, la arquitectura y la infraestructura. Recibís un informe que explica los hallazgos, su impacto en el negocio y las mejoras que conviene priorizar.",
       alt: "Una lupa sobre un informe técnico junto a una lista de revisión.",
     },
     en: {
-      title: "Technical audits",
+      title: "Technical audit",
       lead: "Understand the condition of your software before deciding where to invest.",
       detail: "We review the code, architecture and infrastructure. You receive a report explaining the findings, their business impact and which improvements to prioritize.",
       alt: "A magnifying glass over a technical report beside a review checklist.",
     },
   },
   {
+    id: "staff-augmentation",
+    es: {
+      title: "Staff augmentation",
+      lead: "Sumá especialistas a tu equipo para avanzar con un proyecto.",
+      detail: "Identificamos con vos qué perfiles necesitás. Se integran a tus herramientas, tus reuniones y tu forma de trabajar. Tu equipo sigue definiendo las prioridades.",
+      alt: "Dos especialistas colaboran en un mismo tablero de trabajo.",
+    },
+    en: {
+      title: "Staff augmentation",
+      lead: "Bring specialists into your team to move a project forward.",
+      detail: "Together we identify the skills you need. They use your tools, join your meetings and work the way your team does. Your team continues to set priorities.",
+      alt: "Two specialists collaborate on a shared project board.",
+    },
+  },
+  {
+    id: "sistemas-legacy",
+    es: {
+      title: "Legacy y migraciones",
+      lead: "Seguí operando mientras modernizás el software del que depende tu empresa.",
+      detail: "Relevamos las dependencias de tus sistemas actuales, atendemos su mantenimiento y planificamos la migración por etapas. Así podés probar cada cambio antes de pasar al siguiente.",
+      alt: "Un puente conecta un servidor existente con una plataforma nueva.",
+    },
+    en: {
+      title: "Legacy systems and migrations",
+      lead: "Keep your business running as you modernize the software it relies on.",
+      detail: "We map your systems’ dependencies, support ongoing maintenance and plan the migration in stages. You can test each change before moving on to the next.",
+      alt: "A bridge connects an existing server to a new platform.",
+    },
+  },
+  {
     id: "industria-y-agro",
     es: {
-      title: "Soluciones tecnológicas para la industria y el agro",
+      title: "Agro e industria",
       lead: "Conectá lo que pasa en planta o en el campo con las decisiones de tu equipo.",
       detail: "Desarrollamos herramientas para registrar la producción, seguir las tareas y consultar datos por turno o por lote. Partimos de los equipos y registros que ya usás.",
       alt: "Una planta industrial y un lote cultivado comparten un registro de producción.",
     },
     en: {
-      title: "Technology for industry and agriculture",
+      title: "Agriculture and industry",
       lead: "Connect what happens on the factory floor or in the field to your team’s decisions.",
       detail: "We build tools to record production, track tasks and review data by shift or field. We start with the equipment and records you already use.",
       alt: "A factory and a cultivated field share a production record.",
@@ -118,21 +120,22 @@ const content = {
 }
 
 export function ServicesSection() {
-  const sectionRef = useScrollReveal()
+  const pageRef = useRef<HTMLElement>(null)
+  const catalogRef = useScrollReveal<HTMLDivElement>()
   const { language } = useLanguage()
   const t = content[language]
-  usePanelScroll(sectionRef, { after: "footer" })
+  usePanelScroll(pageRef, { after: "footer", snapOnSwipe: true })
 
   return (
-    <main ref={sectionRef} id="servicios" lang={language} className={styles.page}>
+    <main ref={pageRef} id="servicios" lang={language} className={styles.page}>
       <header className={styles.intro} data-scroll-panel="">
         <h1>{t.title}</h1>
         <div>
           <p>{t.intro}</p>
-          <a href="/#contacto" className={styles.cta}>{t.cta}<ArrowRight size={18} aria-hidden="true" /></a>
+          <a href="#contacto" className={styles.cta}>{t.cta}<ArrowDown size={18} aria-hidden="true" /></a>
         </div>
       </header>
-      <div>
+      <div ref={catalogRef}>
         {services.map((service, index) => {
           const { title, lead, detail, alt } = service[language]
           return (
@@ -160,6 +163,7 @@ export function ServicesSection() {
         </ul>
       </nav>
       */}
+      <BookingSection asPanel />
     </main>
   )
 }

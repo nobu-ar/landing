@@ -6,21 +6,16 @@ import {
   GimnasiosPlansSection,
   GimnasiosBookingSection,
 } from "@/components/gimnasios";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Sistema para Gimnasios",
-  description: "Sistema completo para gestionar membresías, clases, instructores y pagos. Control total de tu centro fitness. App para socios, reservas y gestión de cuotas.",
-  keywords: ["software gimnasios", "gestión de socios", "membresías gym", "clases fitness", "reservas gimnasio", "Argentina"],
-  openGraph: {
-    title: "Sistema para Gimnasios | Nobu",
-    description: "Sistema completo para gestionar membresías, clases, instructores y pagos. Control total de tu centro fitness.",
-    url: "https://nobu.com.ar/gimnasios",
-  },
-  alternates: {
-    canonical: "https://nobu.com.ar/gimnasios",
-  },
-};
+export const metadata = pageMetadata({
+  path: "/gimnasios",
+  title: "Software para gimnasios, membresías y reservas",
+  titleEn: "Gym management software for memberships and bookings",
+  description: "Organizá las clases, los cupos y el cobro de cuotas de tu gimnasio. Tus socios pueden ver horarios, reservar clases y gestionar su membresía desde el celular.",
+  keywords: ["software para gimnasios", "gestión de membresías", "reservas de clases"],
+  image: { url: "/gymBg.png", width: 1920, height: 1080, alt: "Portada del sistema de NOBU para gimnasios" },
+});
 
 export default function GimnasiosPage() {
   return (

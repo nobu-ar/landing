@@ -6,21 +6,16 @@ import {
   ChatbotPlansSection,
   ChatbotBookingSection,
 } from "@/components/chatbot";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Chatbot con IA",
-  description: "Asistente virtual inteligente con IA para atención al cliente 24/7, automatización de respuestas y integración multi-canal. WhatsApp, web y redes desde una sola plataforma.",
-  keywords: ["chatbot", "inteligencia artificial", "atención al cliente", "automatización", "WhatsApp", "asistente virtual"],
-  openGraph: {
-    title: "Chatbot con IA | Nobu",
-    description: "Asistente virtual inteligente para atención 24/7, automatización de respuestas y integración multi-canal.",
-    url: "https://nobu.com.ar/chatbot",
-  },
-  alternates: {
-    canonical: "https://nobu.com.ar/chatbot",
-  },
-};
+export const metadata = pageMetadata({
+  path: "/chatbot",
+  title: "Chatbot con IA para ventas y atención al cliente",
+  titleEn: "AI chatbot for sales and customer service",
+  description: "Respondé consultas las 24 horas y acompañá a tus clientes durante la compra con un chatbot que integra WhatsApp, tu sitio web y las redes sociales.",
+  keywords: ["chatbot con IA", "atención al cliente", "ventas por WhatsApp"],
+  image: { url: "/chatbotBg.png", width: 1920, height: 1080, alt: "Portada del chatbot de NOBU" },
+});
 
 export default function ChatbotPage() {
   return (

@@ -15,24 +15,22 @@ const stages = [
 const content = {
   es: {
     title: "Empresa",
-    step: "Etapa",
-    navigation: "Etapas del diagnóstico",
+    nextStep: "Ir a la etapa",
     steps: [
-      ["Visitamos tu empresa", "Muéstranos cómo trabaja tu equipo y cuéntanos qué tareas les llevan más tiempo."],
-      ["Analizamos tu negocio y procesos", "Te entregamos un informe de situacion y un plan de accion."],
+      ["Visitamos tu empresa", "Nos mostrás cómo trabaja tu equipo y qué tareas son un problema."],
+      ["Analizamos tu negocio y procesos", "Te entregamos un informe de situación y un plan de acción para mejorar."],
       ["Vos decidis como continuar", <span><strong><em>Sin costo, sin compromiso</em></strong>, te pasamos un presupuesto e implementamos lo que vos decidas.</span>],
     ],
-    contact: "Contáctanos",
+    contact: "Contactános",
   },
   en: {
-    title: "See what you can improve in your business",
-    step: "Step",
+    title: "Your business assessment",
+    nextStep: "Go to step",
     steps: [
-      ["Show us around your business.", "Walk us through how your team works and tell us which tasks take the most time."],
-      ["Find out where you lose time.", "Review your processes with NOBU and see which tasks you can simplify or automate."],
-      ["Get your action plan.", "Use your report to decide which changes to prioritize and which technology suits your business."],
+      ["We visit your business", "Show us how your team works and which tasks cause problems."],
+      ["We review your business and its processes", "You receive a report on how things stand and an action plan for improvement."],
+      ["You decide how to move forward", <span>We give you a quote <strong><em>free of charge and with no obligation</em></strong>. You choose which changes we implement.</span>],
     ],
-    navigation: "Assessment steps",
     contact: "Contact us",
   },
 } as const
@@ -60,9 +58,6 @@ export function CompanyIntroSection() {
                 </svg>
               )}
               <div className="assessment-card">
-                <nav className="assessment-anchors" aria-label={t.navigation}>
-                  
-                </nav>
                 <div data-scroll-reveal="">
                   <h3 id={id + "-title"}>{title}</h3>
                   <p>{detail}</p>
@@ -70,9 +65,14 @@ export function CompanyIntroSection() {
               </div>
               <Image className="assessment-art" src={image} width={600} height={400}
                 alt="" data-scroll-reveal="" />
-              {last && (
+              {last ? (
                 <a className="home-contact-link assessment-contact" href="#contacto">
                   {t.contact}<ArrowDown size={18} aria-hidden="true" />
+                </a>
+              ) : (
+                <a className="assessment-next-step" href={`#${stages[index + 1].id}`}
+                  aria-label={`${t.nextStep} ${index + 2}: ${t.steps[index + 1][0]}`}>
+                  <ArrowDown size={24} strokeWidth={2.5} aria-hidden="true" />
                 </a>
               )}
             </li>

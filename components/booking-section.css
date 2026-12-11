@@ -1,0 +1,96 @@
+.home-slice {
+  background: #fff var(--slice-art) center / cover no-repeat;
+  color: #172b50;
+}
+
+.home-contact { --slice-art: url("/backgrounds/contacto.webp"); }
+.home-section-inner {
+  width: min(100%, 74rem);
+  margin-inline: auto;
+  padding: clamp(4rem, 8vw, 7.5rem) clamp(1.25rem, 5vw, 4rem);
+}
+.home-section-title {
+  max-width: 18ch;
+  color: #183578;
+  font-size: var(--landing-section-title-size);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.contact-intro { line-height: 1.65; color: #394d68; }
+.home-contact-link, .contact-calendar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  min-height: 3rem;
+  border-radius: 2rem;
+  padding: .65rem 1.35rem;
+  background: var(--secondary);
+  color: white;
+  font-weight: 600;
+  text-align: center;
+}
+.home-contact-link:hover, .contact-calendar:hover { background: #1949c8; }
+.home-slice a:focus-visible { outline: 3px solid #173878; outline-offset: 4px; }
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: center;
+}
+.contact-intro { margin-top: 1.25rem; max-width: 38ch; font-size: 1.125rem; }
+.contact-card {
+  --reveal-duration: 950ms;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid #dce4eb;
+  border-radius: 1.25rem;
+  background: white;
+  box-shadow: 0 12px 42px rgb(23 43 80 / 7%);
+}
+.contact-brand, .contact-brand span, .contact-channels a, .contact-card dl div {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.contact-brand, .contact-card dl div { flex-wrap: wrap; justify-content: space-between; }
+.contact-brand span, .contact-channels small, .contact-card dl { color: #435970; font-size: .875rem; }
+.contact-channels {
+  display: grid;
+  margin-block: 1.5rem;
+  padding-block: 1rem;
+  border-block: 1px solid #dce4eb;
+  font-style: normal;
+}
+.contact-channels a { padding-block: .5rem; gap: 1rem; font-weight: 600; overflow-wrap: anywhere; }
+.contact-channels a:hover { color: #204ece; }
+.contact-channels small { display: block; font-weight: 400; }
+.contact-channels svg, .contact-calendar svg { flex-shrink: 0; }
+.contact-channels svg { color: #204ece; width: 1.25rem; }
+.contact-card h3 { font-weight: 650; }
+.contact-card dl { margin-block: .5rem 1.5rem; }
+.contact-card dd { font-variant-numeric: tabular-nums; }
+.contact-calendar { max-width: 100%; }
+
+.home-contact[data-scroll-panel] {
+  display: grid;
+  align-content: center;
+  min-height: calc(100vh - var(--panel-top));
+  min-height: calc(100svh - var(--panel-top));
+}
+.home-contact[data-scroll-panel] .contact-layout {
+  padding-block: clamp(1.25rem, 4svh, 3rem);
+}
+
+@media (max-width: 47.999rem) {
+  /* Preserve the proportions of the artwork and its corner details on tall slices. */
+  .home-slice {
+    background-image: linear-gradient(to bottom, transparent, white),
+      linear-gradient(to top, transparent, white), var(--slice-art), var(--slice-art);
+    background-position: top, bottom, top, bottom;
+    background-size: 100% min(50%, 56.28vw);
+  }
+  .contact-layout { grid-template-columns: minmax(0, 1fr); }
+}

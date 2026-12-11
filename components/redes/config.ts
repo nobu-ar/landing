@@ -69,7 +69,7 @@ export const redesConfig: Record<Language, ServiceSliceConfig> = {
     hero: {
       title: "Social Media Analysis",
       description:
-        "A data analysis platform for the leading social networks. Load profiles and get specific reports with detailed metrics, plus a general overview of your profiles' activity. Ideal for politicians and businesses.",
+        "A data analysis platform for the leading social networks. Add profiles to see detailed metrics for each one and an overview of activity across all of them. Ideal for politicians and businesses.",
       imageAlt: "Social media analysis - Nobu",
       backgroundImage: "/bigdataBg.png",
     },

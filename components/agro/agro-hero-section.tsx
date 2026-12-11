@@ -15,7 +15,7 @@ const content = {
   },
   en: {
     eyebrow: "Solutions for agriculture",
-    title: "Technology that grows results",
+    title: "Technology for better harvests",
   },
 } as const
 
@@ -83,7 +83,7 @@ export function AgroHeroSection() {
       <div className="relative w-full lg:w-1/2 min-h-[45vh] sm:min-h-[50vh] lg:min-h-screen flex-1 lg:flex-none">
         <Image
           src="/agroImage.jpg"
-          alt="Campo agrícola al atardecer"
+          alt={language === "es" ? "Campo agrícola al atardecer" : "Farmland at sunset"}
           fill
           className="object-cover object-center lg:object-center"
           sizes="(max-width: 1023px) 100vw, 50vw"

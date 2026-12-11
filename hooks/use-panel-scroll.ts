@@ -4,7 +4,7 @@ import { useEffect, type RefObject } from "react"
 
 export function usePanelScroll(
   sectionRef: RefObject<HTMLElement | null>,
-  { before, after }: { before?: string; after: string },
+  { before, after, snapOnSwipe = false }: { before?: string; after: string; snapOnSwipe?: boolean },
 ) {
   useEffect(() => {
     const section = sectionRef.current
@@ -12,6 +12,11 @@ export function usePanelScroll(
     const panels = Array.from(section.querySelectorAll<HTMLElement>("[data-scroll-panel]"))
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
     let ignoreUntil = 0
+    let swipe: { x: number; y: number; previous: HTMLElement | null; next: HTMLElement | null } | null = null
+    let swipeHandled = false
+
+    const previousBoundary = before ? document.querySelector<HTMLElement>(before) : null
+    const nextBoundary = document.querySelector<HTMLElement>(after)
 
     function advanceOnWheel(event: WheelEvent) {
       if (reducedMotion.matches || !event.cancelable || event.ctrlKey || event.shiftKey ||
@@ -31,16 +36,78 @@ export function usePanelScroll(
         return Math.abs(bounds.top - top) < 2 && bounds.bottom <= window.innerHeight + 2
       })
       if (current < 0) return
-      const next = current + Math.sign(event.deltaY)
-      const boundary = next < 0 ? before : after
-      const target = panels[next] ?? (boundary && document.querySelector<HTMLElement>(boundary))
+      const target = panels[current + Math.sign(event.deltaY)] ?? (event.deltaY < 0 ? previousBoundary : nextBoundary)
       if (!target) return
       event.preventDefault()
       ignoreUntil = now + 500
       target.scrollIntoView({ behavior: "smooth", block: "start" })
     }
 
+    function cancelSwipe() {
+      swipe = null
+      swipeHandled = false
+    }
+
+    function startSwipe(event: TouchEvent) {
+      cancelSwipe()
+      if (reducedMotion.matches || event.touches.length !== 1 || (window.visualViewport?.scale ?? 1) > 1) return
+      const panel = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-scroll-panel]") : null
+      const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+      // A gesture can interrupt a snap halfway between two cards.
+      let previous = previousBoundary
+      let next = nextBoundary
+      for (const stop of panels) {
+        const offset = stop.getBoundingClientRect().top - top
+        if (offset < -2) previous = stop
+        if (offset > 2) {
+          next = stop
+          break
+        }
+      }
+      const bounds = panel?.getBoundingClientRect()
+      if (bounds && bounds.height > window.innerHeight - top + 2) {
+        if (bounds.top < top - 2) previous = null
+        if (bounds.bottom > window.innerHeight + 2) next = null
+      }
+      const point = event.touches[0]
+      swipe = { x: point.clientX, y: point.clientY, previous, next }
+    }
+
+    function moveSwipe(event: TouchEvent) {
+      if (!swipe || !event.cancelable || event.touches.length !== 1 || reducedMotion.matches) return
+      if (swipeHandled) {
+        event.preventDefault()
+        return
+      }
+      const point = event.touches[0]
+      const distance = swipe.y - point.clientY
+      const target = distance < 0 ? swipe.previous : swipe.next
+      if (!target || Math.abs(distance) <= Math.abs(swipe.x - point.clientX)) {
+        cancelSwipe()
+        return
+      }
+      // Claim this vertical pan before momentum can start a second, competing snap.
+      event.preventDefault()
+      if (Math.abs(distance) >= 48) {
+        swipeHandled = true
+        target.scrollIntoView({ behavior: "smooth", block: "start" })
+      }
+    }
+
     section.addEventListener("wheel", advanceOnWheel, { passive: false })
-    return () => section.removeEventListener("wheel", advanceOnWheel)
-  }, [sectionRef, before, after])
+    if (snapOnSwipe) {
+      section.addEventListener("touchstart", startSwipe, { passive: true })
+      section.addEventListener("touchmove", moveSwipe, { passive: false })
+      section.addEventListener("touchend", cancelSwipe, { passive: true })
+      section.addEventListener("touchcancel", cancelSwipe, { passive: true })
+    }
+    return () => {
+      section.removeEventListener("wheel", advanceOnWheel)
+      section.removeEventListener("touchstart", startSwipe)
+      section.removeEventListener("touchmove", moveSwipe)
+      section.removeEventListener("touchend", cancelSwipe)
+      section.removeEventListener("touchcancel", cancelSwipe)
+      cancelSwipe()
+    }
+  }, [sectionRef, before, after, snapOnSwipe])
 }

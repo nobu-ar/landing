@@ -91,7 +91,7 @@ export const agenciasMarketingConfig: Record<Language, ServiceSliceConfig> = {
       ],
       extraBlock1: {
         title: "Multi-client",
-        description: "Manage multiple clients with their campaigns and differentiated access.",
+        description: "Manage each client’s campaigns and set separate access permissions.",
       },
       extraBlock2: {
         title: "Integrations",

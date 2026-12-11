@@ -6,7 +6,6 @@ import { useLanguage } from "@/lib/i18n/language-context"
 
 const content = {
   es: {
-    location: "Tucumán, Argentina",
     redesSociales: "Redes sociales",
     empresa: "Empresa",
     sobreNosotros: "Quiénes somos",
@@ -14,11 +13,10 @@ const content = {
     contacto: "Contacto",
     contactoTitle: "Contacto",
     rights: "Todos los derechos reservados.",
-    privacidad: "Política de Privacidad",
-    terminos: "Términos de Servicio",
+    //privacidad: "Política de Privacidad",
+    //terminos: "Términos de Servicio",
   },
   en: {
-    location: "Tucumán, Argentina",
     redesSociales: "Social media",
     empresa: "Company",
     sobreNosotros: "About Us",
@@ -26,8 +24,8 @@ const content = {
     contacto: "Contact",
     contactoTitle: "Contact",
     rights: "All rights reserved.",
-    privacidad: "Privacy Policy",
-    terminos: "Terms of Service",
+    //privacidad: "Privacy Policy",
+    //terminos: "Terms of Service",
   },
 } as const
 
@@ -42,22 +40,7 @@ export function Footer() {
       <div className="container relative z-10 mx-auto px-4 py-10 sm:py-12 lg:px-8 lg:py-16">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand */}
-          <div className="lg:col-span-1">
-            <Link href="/#inicio" className="flex items-center gap-2 mb-4">
-              <img 
-                src="/Logo_Color_Version_2.svg" 
-                alt="Nobu"
-                loading="lazy"
-                decoding="async"
-                className="h-8 w-auto"
-              />
-            </Link>
-            
-            <div className="flex items-center gap-2 text-sm" style={{ color: 'black' }}>
-              <MapPin className="w-4 h-4 text-primary" />
-              <span>{t.location}</span>
-            </div>
-          </div>
+      
 
           {/* Redes sociales */}
           <div>
@@ -136,12 +119,12 @@ export function Footer() {
             © {new Date().getFullYear()} Nobu. {t.rights}
           </p>
           <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6">
-            <Link href="/privacidad" className="transition-colors text-sm" style={{ color: 'black' }}>
+            {/* <Link href="/privacidad" className="transition-colors text-sm" style={{ color: 'black' }}>
               {t.privacidad}
             </Link>
             <Link href="/terminos" className="transition-colors text-sm" style={{ color: 'black' }}>
               {t.terminos}
-            </Link>
+            </Link> */}
           </div>
         </div>
       </div>

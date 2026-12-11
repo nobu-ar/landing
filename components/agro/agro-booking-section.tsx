@@ -136,9 +136,9 @@ export function AgroBookingSection() {
                   style={{ backgroundColor: agroTheme.creamMuted }}
                 >
                   <iframe
-                    src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2zSqgVFcuVzptWhs23heY0yUMqGW6kaNdeq4kkdwBveXI5npTpSoHFoMm655n9AESoHodN4UGZ?gv=true"
+                    src={`https://calendar.google.com/calendar/appointments/schedules/AcZssZ2zSqgVFcuVzptWhs23heY0yUMqGW6kaNdeq4kkdwBveXI5npTpSoHFoMm655n9AESoHodN4UGZ?gv=true&hl=${language}`}
                     className="absolute top-0 left-0 w-full h-full border-0"
-                    title="Agendar reunión con Nobu Agro"
+                    title={language === "es" ? "Agendar reunión con Nobu Agro" : "Book a meeting with Nobu Agro"}
                   />
                 </div>
                 <div

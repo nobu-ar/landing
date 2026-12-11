@@ -128,7 +128,7 @@ body:has([data-scroll-panel]) { overflow-x: clip; }
 @media (min-width: 40rem) { html:has([data-scroll-panel]) { --nav-height: 4.5rem; } }
 @media (min-width: 64rem) { html:has([data-scroll-panel]) { --nav-height: 5rem; } }
 @media screen and (prefers-reduced-motion: no-preference) {
-  html:has([data-scroll-panel]) { scroll-snap-type: y mandatory; }
+  html:has([data-scroll-panel]) { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
   [data-scroll-panel], main:has([data-scroll-panel]) ~ footer { scroll-snap-align: start; }
   [data-scroll-panel] { scroll-snap-stop: always; }
 }

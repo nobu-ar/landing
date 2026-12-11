@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react"
 
 const staggerMs = 300
 
-export function useScrollReveal() {
-  const sectionRef = useRef<HTMLElement>(null)
+export function useScrollReveal<T extends HTMLElement = HTMLElement>() {
+  const sectionRef = useRef<T>(null)
 
   useEffect(() => {
     const section = sectionRef.current

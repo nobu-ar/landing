@@ -8,10 +8,10 @@ import { useLanguage } from "@/lib/i18n/language-context"
 
 const content = {
   es: {
-    headline: "Moderniza tu empresa.",
-    intro: "Lleva la tecnología a tu negocio,",
+    headline: "Modernizá tu empresa.",
+    intro: "Llevá la tecnología a tu negocio,",
     emphasis: "sin vueltas y sin gastar de más.",
-    cta: "Descubre cómo",
+    cta: "Descubrí cómo",
   },
   en: {
     headline: "Modernize your business.",

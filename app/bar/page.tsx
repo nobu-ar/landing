@@ -1,21 +1,16 @@
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { BarHeroSection, BarContentSection, BarPlansSection, BarBookingSection } from "@/components/bar";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Bar Management",
-  description: "Sistema POS, control de inventario, comandas digitales, pagos y cobros integrados, análisis de ventas y app móvil para clientes. Optimizá tu bar o restaurante.",
-  keywords: ["sistema bar", "POS restaurante", "comandas digitales", "control inventario", "gestión bar", "app restaurant"],
-  openGraph: {
-    title: "Bar Management | Nobu",
-    description: "Sistema POS, control de inventario, comandas digitales y app móvil para optimizar tu bar o restaurante.",
-    url: "https://nobu.com.ar/bar",
-  },
-  alternates: {
-    canonical: "https://nobu.com.ar/bar",
-  },
-};
+export const metadata = pageMetadata({
+  path: "/bar",
+  title: "Sistema de punto de venta para bares y restaurantes",
+  titleEn: "Point-of-sale software for bars and restaurants",
+  description: "Enviá comandas de la mesa a cocina, controlá el inventario y cobrá desde el punto de venta. Tus clientes pueden consultar el menú y reservar desde el celular.",
+  keywords: ["sistema POS", "comandas digitales", "software para restaurantes"],
+  image: { url: "/barBg.png", width: 1920, height: 1080, alt: "Portada de la solución de NOBU para bares y restaurantes" },
+});
 
 export default function BarPage() {
   return (

@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import Script from "next/script"
 import { Inter, Space_Grotesk } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
-import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site"
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site"
 import { LanguageProvider } from "@/lib/i18n/language-context"
 import "./globals.css"
 
@@ -18,27 +18,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
 
-  description:
-    "Creamos soluciones digitales a medida para transformar y escalar tu negocio. Menos burocracia, más crecimiento con IA y automatización.",
-
-  keywords: [
-    "desarrollo software",
-    "gestión empresarial",
-    "inteligencia artificial",
-    "argentina",
-    "tucumán",
-    "automatización",
-    "software empresarial",
-    "sistema gestión",
-    "chatbot IA",
-    "e-commerce",
-    "gimnasios",
-    "clubes",
-    "financieras",
-    "mutuales",
-    "agro",
-    "soluciones digitales",
-  ],
+  description: SITE_DESCRIPTION,
 
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
@@ -57,46 +37,23 @@ export const metadata: Metadata = {
 
   icons: {
     icon: [
-      { url: "/nobuBlue.png", type: "image/png", sizes: "512x512" },
+      { url: "/nobuBlue.png", type: "image/png", sizes: "1080x1080" },
       { url: "/favicon.ico", sizes: "48x48" },
     ],
     shortcut: "/nobuBlue.png",
     apple: "/nobuBlue.png",
-  },
-
-  openGraph: {
-    type: "website",
-    locale: "es_AR",
-    url: SITE_URL,
-    siteName: SITE_NAME,
-    title: SITE_NAME,
-    description:
-      "Creamos soluciones digitales a medida para transformar y escalar tu negocio. Menos burocracia, más crecimiento con IA y automatización.",
-    images: [DEFAULT_OG_IMAGE],
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_NAME,
-    description:
-      "Creamos soluciones digitales a medida para transformar y escalar tu negocio.",
-    images: [DEFAULT_OG_IMAGE.url],
-  },
-
-  alternates: {
-    canonical: SITE_URL,
   },
 }
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${SITE_URL}/#organizacion`,
   name: SITE_NAME,
   legalName: "Nobu Fintech S.A.S.",
   url: SITE_URL,
   logo: `${SITE_URL}/nobuBlue.png`,
-  description:
-    "Soluciones digitales a medida para transformar y escalar tu negocio. Software para gimnasios, clubes, financieras, mutuales, e-commerce, agro y más.",
+  description: SITE_DESCRIPTION,
   email: "info@nobu.com.ar",
   sameAs: [
     "https://www.instagram.com/nobuempresarial/",

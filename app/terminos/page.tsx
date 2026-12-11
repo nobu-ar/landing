@@ -1,25 +1,15 @@
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { TerminosCondicionesSection } from "@/components/terminos-condiciones";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Términos y Condiciones",
-  description:
-    "Términos y Condiciones de uso de la plataforma Nobu. Conozca los derechos y obligaciones al utilizar nuestros servicios de software empresarial.",
-  robots: {
-    index: true,
-    follow: true,
-  },
-  openGraph: {
-    title: "Términos y Condiciones | Nobu",
-    description: "Términos y Condiciones de uso de la plataforma Nobu. Derechos y obligaciones al utilizar nuestros servicios.",
-    url: "https://nobu.com.ar/terminos",
-  },
-  alternates: {
-    canonical: "https://nobu.com.ar/terminos",
-  },
-};
+export const metadata = pageMetadata({
+  path: "/terminos",
+  title: "Términos y condiciones de uso de la plataforma",
+  titleEn: "Terms and conditions for using the platform",
+  description: "Leé las condiciones de uso de la plataforma de NOBU Fintech S.A.S., los derechos del usuario y las disposiciones sobre datos personales y propiedad intelectual.",
+  keywords: ["términos y condiciones", "uso de la plataforma", "derechos del usuario"],
+});
 
 export default function TerminosPage() {
   return (

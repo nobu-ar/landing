@@ -54,7 +54,8 @@
 .service {
   display: grid;
   min-height: calc(100vh - var(--panel-top));
-  min-height: calc(100dvh - var(--panel-top));
+  /* Keep anchor positions stable as the mobile browser toolbar opens and closes. */
+  min-height: calc(100svh - var(--panel-top));
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas: "art copy";
   align-items: center;

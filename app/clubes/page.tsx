@@ -6,21 +6,16 @@ import {
   ClubesPlansSection,
   ClubesBookingSection,
 } from "@/components/clubes";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Gestión para Clubes",
-  description: "Sistema integral para gestionar socios, cuotas, eventos y beneficios. Todo en un solo lugar con acceso digital, portal del socio y marketplace integrado.",
-  keywords: ["software clubes", "gestión socios", "cuotas club", "eventos club", "portal socio", "marketplace club"],
-  openGraph: {
-    title: "Gestión para Clubes | Nobu",
-    description: "Sistema integral para gestionar socios, cuotas, eventos y beneficios. Portal digital y acceso móvil.",
-    url: "https://nobu.com.ar/clubes",
-  },
-  alternates: {
-    canonical: "https://nobu.com.ar/clubes",
-  },
-};
+export const metadata = pageMetadata({
+  path: "/clubes",
+  title: "Software para clubes y gestión de socios",
+  titleEn: "Club and membership management software",
+  description: "Administrá socios, cuotas, eventos y beneficios de tu club. Desde la app, los socios pueden pagar sus cuotas y comprar productos en el marketplace.",
+  keywords: ["software para clubes", "gestión de socios", "cobro de cuotas"],
+  image: { url: "/clubBg.png", width: 1920, height: 1080, alt: "Portada de la solución de NOBU para clubes" },
+});
 
 export default function ClubesPage() {
   return (

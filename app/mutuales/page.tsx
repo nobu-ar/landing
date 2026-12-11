@@ -6,21 +6,16 @@ import {
   MutualesPlansSection,
   MutualesBookingSection,
 } from "@/components/mutuales";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Plataforma para Mutuales",
-  description: "Plataforma completa para administrar afiliados, servicios de salud, subsidios y trámites con total transparencia. Portal digital para afiliados.",
-  keywords: ["software mutuales", "gestión afiliados", "subsidios", "portal mutual", "servicios salud", "Argentina"],
-  openGraph: {
-    title: "Plataforma para Mutuales | Nobu",
-    description: "Plataforma completa para administrar afiliados, servicios de salud, subsidios y trámites con total transparencia.",
-    url: "https://nobu.com.ar/mutuales",
-  },
-  alternates: {
-    canonical: "https://nobu.com.ar/mutuales",
-  },
-};
+export const metadata = pageMetadata({
+  path: "/mutuales",
+  title: "Software para mutuales y portal de afiliados",
+  titleEn: "Management software and member portals for mutual associations",
+  description: "Administrá afiliados, grupos familiares, subsidios y servicios de salud. El portal digital permite a los afiliados hacer trámites y consultar su estado.",
+  keywords: ["software para mutuales", "portal de afiliados", "gestión de subsidios"],
+  image: { url: "/mutualBg.png", width: 1920, height: 1080, alt: "Portada de la plataforma de NOBU para mutuales" },
+});
 
 export default function MutualesPage() {
   return (

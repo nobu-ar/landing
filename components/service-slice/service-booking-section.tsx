@@ -139,9 +139,9 @@ export function ServiceBookingSection({ config }: ServiceBookingSectionProps) {
                 <div className="relative w-full bg-gray-200 rounded-lg overflow-hidden h-[420px] sm:h-[510px]">
                   {shouldLoadCalendar ? (
                     <iframe
-                      src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2zSqgVFcuVzptWhs23heY0yUMqGW6kaNdeq4kkdwBveXI5npTpSoHFoMm655n9AESoHodN4UGZ?gv=true"
+                      src={`https://calendar.google.com/calendar/appointments/schedules/AcZssZ2zSqgVFcuVzptWhs23heY0yUMqGW6kaNdeq4kkdwBveXI5npTpSoHFoMm655n9AESoHodN4UGZ?gv=true&hl=${language}`}
                       className="absolute top-0 left-0 w-full h-full border-0"
-                      title="Agendar reunión con Nobu"
+                      title={language === "es" ? "Agendar reunión con Nobu" : "Book a meeting with Nobu"}
                       loading="lazy"
                     />
                   ) : (

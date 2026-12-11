@@ -12,6 +12,10 @@ const content = {
     story: "Cuando visitamos una empresa, nos gusta empezar por una tarea concreta. Cómo entra un pedido, quién revisa el stock y qué pasa si falta algo. En esos detalles encontramos dónde la tecnología puede dar una mano.",
     art: "Dos personas dibujan en una mesa el recorrido de un pedido y lo comparan con una herramienta digital.",
     services: "Conocé nuestros servicios",
+    purpose: [
+      { title: "Nuestra misión", text: "Acercar la tecnología a las pymes y a las empresas en crecimiento. Ayudamos a cada equipo a incorporar herramientas digitales a su trabajo diario, cualquiera sea su punto de partida." },
+      { title: "Nuestra visión", text: "Ser la primera opción de las pymes de Argentina y del resto del mundo cuando busquen un socio tecnológico para digitalizar su negocio." },
+    ],
     approach: "Cómo trabajamos",
     principles: [
       { title: "Escuchamos a quienes hacen el trabajo", text: "Una planilla suele contar solo una parte de la historia. Nos sentamos con tu equipo para entender también las llamadas, las notas y los acuerdos que hacen que todo funcione." },
@@ -21,10 +25,14 @@ const content = {
   },
   en: {
     title: "About us",
-    lead: "We’re a technology team committed to improving and optimizing the businesses of our clients. We develop customized solutions with the people who use them every day.",
+    lead: "We help our clients improve how their businesses run. We build software around their needs, working with the people who use it every day.",
     story: "When we visit a business, we like to start with one task. How an order comes in, who checks stock and what happens when something is missing. Those details show us where technology can help.",
     art: "Two people map an order’s journey on paper and compare it with a digital tool.",
     services: "Explore our services",
+    purpose: [
+      { title: "Our mission", text: "To make technology accessible to small and medium-sized businesses and growing companies. We help each team bring digital tools into its day-to-day work, wherever it’s starting from." },
+      { title: "Our vision", text: "To be the first choice for small and medium-sized businesses in Argentina and around the world when they need a technology partner to bring digital tools into their operations." },
+    ],
     approach: "How we work",
     principles: [
       { title: "We listen to the people doing the work", text: "A spreadsheet rarely tells the whole story. We sit down with your team to understand the calls, notes and agreements that keep things running." },
@@ -51,6 +59,14 @@ export function AboutSection() {
             </Link>
           </div>
           <Image src="/equipo-nobu.svg" width={600} height={400} alt={t.art} loading="eager" className="mx-auto h-auto w-full max-w-xl rounded-2xl" />
+        </div>
+        <div className="grid gap-8 border-t-[3px] border-[var(--terciary)] py-[clamp(2.5rem,5vw,4.5rem)] md:grid-cols-2 lg:gap-16">
+          {t.purpose.map(({ title, text }) => (
+            <div key={title}>
+              <h2 className="text-[length:var(--landing-section-title-size)] leading-tight font-bold tracking-tight text-[#183578]">{title}</h2>
+              <p className="mt-3 max-w-[52ch] leading-relaxed text-[#42536b]">{text}</p>
+            </div>
+          ))}
         </div>
         <section aria-labelledby="about-approach" className="border-t-[3px] border-[var(--terciary)] py-[clamp(2.5rem,5vw,4.5rem)]">
           <h2 id="about-approach" className="text-[length:var(--landing-section-title-size)] leading-tight font-bold tracking-tight text-[#183578]">{t.approach}</h2>
