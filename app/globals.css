@@ -133,6 +133,15 @@ body:has([data-scroll-panel]) { overflow-x: clip; }
   html:has([data-scroll-panel]) { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
   [data-scroll-panel], main:has([data-scroll-panel]) ~ footer { scroll-snap-align: start; }
   [data-scroll-panel] { scroll-snap-stop: always; }
+
+  @media (pointer: coarse), (max-width: 47.999rem) {
+    /* From Contact onward, the card and footer form one continuous swipe area. */
+    .home-contact {
+      scroll-margin-bottom: var(--contact-footer-height, 100vh);
+      scroll-snap-stop: always;
+    }
+    main:has(.home-contact) ~ footer { scroll-snap-align: none; }
+  }
 }
 
 @media (max-width: 28rem) {

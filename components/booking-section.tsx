@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { useEffect } from "react"
 import { CalendarDays, Mail, MessageCircle, ArrowUpRight, Instagram } from "lucide-react"
 import { useScrollReveal } from "@/hooks/use-scroll-reveal"
 import { useLanguage } from "@/lib/i18n/language-context"
@@ -37,6 +38,19 @@ export function BookingSection({ asPanel = false, includeVisitDetails = false }:
   const sectionRef = useScrollReveal()
   const { language } = useLanguage()
   const t = content[language]
+
+  useEffect(() => {
+    const contact = sectionRef.current
+    const footer = document.querySelector("footer")
+    if (!contact || !footer) return
+
+    const updateFooterHeight = () => {
+      contact.style.setProperty("--contact-footer-height", `${footer.offsetHeight}px`)
+    }
+    const observer = new ResizeObserver(updateFooterHeight)
+    observer.observe(footer, { box: "border-box" })
+    return () => observer.disconnect()
+  }, [sectionRef])
 
   return (
     <section ref={sectionRef} id="contacto" lang={language} tabIndex={-1} aria-labelledby="contact-title"

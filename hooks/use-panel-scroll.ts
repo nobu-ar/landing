@@ -2,6 +2,11 @@
 
 import { useEffect, type RefObject } from "react"
 
+function getPanelSnapBounds(panel: HTMLElement) {
+  const { top, bottom } = panel.getBoundingClientRect()
+  return { top, bottom: bottom + parseFloat(getComputedStyle(panel).scrollMarginBottom) }
+}
+
 export function usePanelScroll(
   sectionRef: RefObject<HTMLElement | null>,
   { before, after, snapOnSwipe = false }: { before?: string; after: string; snapOnSwipe?: boolean },
@@ -32,7 +37,7 @@ export function usePanelScroll(
       if (event.deltaMode === WheelEvent.DOM_DELTA_PIXEL && Math.abs(event.deltaY) < 8) return
       const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
       const current = panels.findIndex(panel => {
-        const bounds = panel.getBoundingClientRect()
+        const bounds = getPanelSnapBounds(panel)
         return Math.abs(bounds.top - top) < 2 && bounds.bottom <= window.innerHeight + 2
       })
       if (current < 0) return
@@ -64,8 +69,8 @@ export function usePanelScroll(
           break
         }
       }
-      const bounds = panel?.getBoundingClientRect()
-      if (bounds && bounds.height > window.innerHeight - top + 2) {
+      const bounds = panel && getPanelSnapBounds(panel)
+      if (bounds && bounds.bottom - bounds.top > window.innerHeight - top + 2) {
         if (bounds.top < top - 2) previous = null
         if (bounds.bottom > window.innerHeight + 2) next = null
       }
